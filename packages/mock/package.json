@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "echo 'mock: wiremock-стабы генерируются на Фазе 2 из openapi.yaml (см. PLAN.md)'"
+    "start": "java -jar ../../tools/wiremock/wiremock-standalone.jar --root-dir . --port 8080",
+    "mock:start": "java -jar ../../tools/wiremock/wiremock-standalone.jar --root-dir . --port 8080"
   }
 }

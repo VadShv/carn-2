@@ -1,0 +1,31 @@
+{
+  "name": "POST /api/chr.pl",
+  "request": {
+    "urlPath": "/api/chr.pl",
+    "method": "POST",
+    "bodyPatterns": [
+      {
+        "contains": "cmd="
+      },
+      {
+        "contains": "rid="
+      },
+      {
+        "contains": "s="
+      },
+      {
+        "contains": "login="
+      }
+    ]
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "<?xml version=\"1.0\" encoding=\"Windows-1251\"?><root><rid>1246237763</rid><data>ok</data></root>",
+      "_contentType": "text/xml"
+    }
+  }
+}

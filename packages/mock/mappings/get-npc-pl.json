@@ -1,0 +1,18 @@
+{
+  "name": "GET /api/npc.pl",
+  "request": {
+    "urlPath": "/api/npc.pl",
+    "method": "GET"
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Location": "/location.pl?0.253731000344192"
+    },
+    "status": 302,
+    "jsonBody": {
+      "html": "",
+      "redirect": "/location.pl?0.253731000344192"
+    }
+  }
+}

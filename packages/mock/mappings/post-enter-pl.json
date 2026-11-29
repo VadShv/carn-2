@@ -1,0 +1,32 @@
+{
+  "name": "POST /api/enter.pl",
+  "request": {
+    "urlPath": "/api/enter.pl",
+    "method": "POST",
+    "bodyPatterns": [
+      {
+        "contains": "action="
+      },
+      {
+        "contains": "user_carnage="
+      },
+      {
+        "contains": "pass_carnage="
+      },
+      {
+        "contains": "maximize="
+      }
+    ]
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Location": "/enter.pl?action=enter&id=1016161966&code=MOCK_CODE"
+    },
+    "status": 302,
+    "jsonBody": {
+      "html": "",
+      "redirect": "/enter.pl?action=enter&id=1016161966&code=MOCK_CODE"
+    }
+  }
+}

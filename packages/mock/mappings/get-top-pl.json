@@ -1,0 +1,17 @@
+{
+  "name": "GET /api/top.pl",
+  "request": {
+    "urlPath": "/api/top.pl",
+    "method": "GET"
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n\t<title>Информация</title>\n\t\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=windows-1251\" />\n\t<meta http-equiv=\"cache-control\" content=\"no-cache\" />\n\t<meta http-equiv=\"pragma\" content=\"no-cache\" />\n\t<meta http-equiv=\"expires\" content=\"0\" />\n\t\n\t<link href=\"/c/common.css?20250901151853\" rel=\"stylesheet\" type=\"text/css\" />\n\t<style type=\"text/css\">\n\t\thtml {\r\n\t\t    height: 100%;\r\n\t\t}\n\t\t\r\n\t\tbody {\r\n\t\t    background-color: #92A2AF;\r\n\t\t    margin: 0px;\r\n\t\t    padding: 0px;\r\n\t\t    height: 100%;\r\n\t\t}\n\t\t\n\t\t.msg {\n\t\t\tcolor: white;\n\t\t\tfont-size: 11px;\n\t\t\tfont-weight: bold;\n\t\t\tline-height: 1.1em;\n\t\t\ttext-align: center;\n\t\t\twhite-space: nowrap;\n\t\t}\n\t\t\n\t\t.msg a {\n\t\t\tcolor: white;\n\t\t}\n\t\t\n\t\t.msg a:hover {\n\t\t\tcolor: yellow;\n\t\t}\n\t\t\n\t\t.msg .container {\n\t\t\tpadding: 0 .5em;\n\t\t\tposition: relative;\n\t\t\tzoom: 1;\n\t\t}\n\t</style>\n\t\n\t<script src=\"/j/jquery/jquery-1.5.2.js\" type=\"text/javascript\"></script>\n\t<script type=\"text/javascript\">\n\t\t//<![CDATA[\n\t\tvar messages = [];\n\t\t//]]>\n\t</script>\n\t<script src=\"/j/top.js?20240112130020\" type=\"text/javascript\"></script>\n</head>\n<body>\n\t<div class=\"msg\" id=\"msg\">\n\t\t<span class=\"container\">&nbsp;</span>\n\t</div>\n\t\n\t<script src=\"http://www.google-analytics.com/urchin.js\" type=\"text/javascript\"></script>\n\t<script type=\"text/javascript\">\n\t\t_uacct = \"UA-663575-1\";\n\t\turchinTracker();\n\t</script>\n\n</body>\n</html>",
+      "_contentType": "text/html"
+    }
+  }
+}

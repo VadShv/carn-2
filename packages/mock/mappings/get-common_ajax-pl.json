@@ -1,0 +1,17 @@
+{
+  "name": "GET /api/common_ajax.pl",
+  "request": {
+    "urlPath": "/api/common_ajax.pl",
+    "method": "GET"
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "-407:1795975366352",
+      "_contentType": "text/plain"
+    }
+  }
+}

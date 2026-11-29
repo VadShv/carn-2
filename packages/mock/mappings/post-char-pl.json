@@ -1,0 +1,28 @@
+{
+  "name": "POST /api/char.pl",
+  "request": {
+    "urlPath": "/api/char.pl",
+    "method": "POST",
+    "bodyPatterns": [
+      {
+        "contains": "back="
+      },
+      {
+        "contains": "is_ajax="
+      },
+      {
+        "contains": "nd="
+      }
+    ]
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "\n\n\n\t\t\n\t<div class=\"stack-all\">\n\t\t<img alt=\"Собрать\" onclick=\"location.href='/char.pl?cmd=items.stack_all&amp;back=runes&amp;type=runes&amp;nd=3152599795&amp;0.628361585434298';\" src=\"http://img.carnage.com.ru/i/stack_up.gif\" title=\"Собрать все\" />\n\t\t<img alt=\"Разобрать\" onclick=\"location.href='/char.pl?cmd=items.unstack_all&amp;back=runes&amp;type=runes&amp;nd=3152599795&amp;0.628361585434298';\" src=\"http://img.carnage.com.ru/i/stack_down.gif\" title=\"Разобрать все\"/>\n\t</div>\n\n\t<ul class=\"inventory-list\" id=\"inventory-runes\">\n\t\t\n\t\t\n\t\t<li class=\"inventory-list-item inventory-list-item-empty\">Раздел пуст</li>\n\t</ul>\n",
+      "_contentType": "text/html"
+    }
+  }
+}

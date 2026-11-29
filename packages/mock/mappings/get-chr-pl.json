@@ -1,0 +1,17 @@
+{
+  "name": "GET /api/chr.pl",
+  "request": {
+    "urlPath": "/api/chr.pl",
+    "method": "GET"
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "Action does not exists",
+      "_contentType": "text/html"
+    }
+  }
+}

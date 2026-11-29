@@ -1,0 +1,17 @@
+{
+  "name": "GET /api/tick.pl",
+  "request": {
+    "urlPath": "/api/tick.pl",
+    "method": "GET"
+  },
+  "response": {
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "status": 200,
+    "jsonBody": {
+      "html": "",
+      "_contentType": "text/html"
+    }
+  }
+}

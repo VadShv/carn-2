@@ -1,0 +1,368 @@
+openapi: 3.0.0
+info:
+  title: capture.har Mitmproxy2Swagger
+  version: 1.0.0
+servers:
+- url: http://lutecia.carnage.com.ru
+  description: The default server
+paths:
+  /enter.pl:
+    get:
+      summary: GET enter.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: action
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: id
+        in: query
+        required: false
+        schema:
+          type: number
+      - name: code
+        in: query
+        required: false
+        schema:
+          type: string
+  /carnage.pl:
+    get:
+      summary: GET carnage.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /panel.pl:
+    get:
+      summary: GET panel.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+    post:
+      summary: POST panel.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                is_ajax:
+                  type: string
+            example:
+              is_ajax: '1'
+  /menu.pl:
+    get:
+      summary: GET menu.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /main.pl:
+    get:
+      summary: GET main.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: fromenter
+        in: query
+        required: false
+        schema:
+          type: number
+  /button.pl:
+    get:
+      summary: GET button.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /top.pl:
+    get:
+      summary: GET top.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /ch.pl:
+    get:
+      summary: GET ch.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /online_list/1_102/:
+    get:
+      summary: GET 1_102
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /tick.pl:
+    get:
+      summary: GET tick.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /common_ajax.pl:
+    get:
+      summary: GET common_ajax.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: t
+        in: query
+        required: false
+        schema:
+          type: number
+  /chr.pl:
+    post:
+      summary: POST chr.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                cmd:
+                  type: string
+                rid:
+                  type: string
+                s:
+                  type: string
+                login:
+                  type: string
+            example:
+              cmd: user.onenter
+              rid: '1505432059'
+              s: '0.13589113221653626'
+              login: '1'
+    get:
+      summary: GET chr.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /locator.pl:
+    get:
+      summary: GET locator.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /faq.pl:
+    get:
+      summary: GET faq.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
+  /map.pl:
+    get:
+      summary: GET map.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: action
+        in: query
+        required: false
+        schema:
+          type: string
+  /char.pl:
+    get:
+      summary: GET char.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+    post:
+      summary: POST char.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                back:
+                  type: string
+                is_ajax:
+                  type: string
+                nd:
+                  type: string
+            example:
+              back: runes
+              is_ajax: '1'
+              nd: '9277969728'
+  /zayavka.pl:
+    get:
+      summary: GET zayavka.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /questbook.pl:
+    get:
+      summary: GET questbook.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /bank.pl:
+    get:
+      summary: GET bank.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /stats.pl:
+    get:
+      summary: GET stats.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /settings.pl:
+    get:
+      summary: GET settings.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
+  /npc.pl:
+    get:
+      summary: GET npc.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /location.pl:
+    get:
+      summary: GET location.pl
+      responses:
+        '200':
+          description: OK
+          content: {}
+x-path-templates:
+# Remove the ignore: prefix to generate an endpoint with its URL
+# Lines that are closer to the top take precedence, the matching is greedy
+- ignore:/c/bank_login.css
+- ignore:/c/battles.css
+- ignore:/c/book.css
+- ignore:/c/char.css
+- ignore:/c/clock.css
+- ignore:/c/common.css
+- ignore:/c/farbtastic.css
+- ignore:/c/locator.css
+- ignore:/c/main2.css
+- ignore:/c/map.css
+- ignore:/c/n_main.css
+- ignore:/c/panel.css
+- ignore:/c/settings.css
+- ignore:/c/stats.css
+- ignore:/c/topmenu.css
+- ignore:/ch/css/buttons.css
+- ignore:/ch/css/common.css
+- ignore:/ch/css/images/ui-bg_highlight-soft_75_cccccc_1x100.png
+- ignore:/ch/css/main.css
+- ignore:/ch/css/online.css
+- ignore:/ch/html/ch_frames.html
+- ignore:/ch/html/online.html
+- ignore:/ch/js/antiurl.js
+- ignore:/ch/js/base_ch.js
+- ignore:/ch/js/buttons.js
+- ignore:/ch/js/carnage_ch.js
+- ignore:/ch/js/ch.js
+- ignore:/ch/js/config.js
+- ignore:/ch/js/jquery.jeegoocontext.mod.js
+- ignore:/ch/js/online.js
+- ignore:/ch/js/strophe.js
+- ignore:/ch/js/utf.js
+- ignore:/chb/
+- ignore:/fonts/aLCDNova.woff
+- ignore:/j/bank_login.js
+- ignore:/j/battle_v4.js
+- ignore:/j/battles_v2.js
+- ignore:/j/bottom.js
+- ignore:/j/carnage.js
+- ignore:/j/char.js
+- ignore:/j/clipboard.min.js
+- ignore:/j/clock.js
+- ignore:/j/common.js
+- ignore:/j/farbtastic.js
+- ignore:/j/fee.js
+- ignore:/j/fireworks.js
+- ignore:/j/global.js
+- ignore:/j/jquery/jquery-1.5.2.js
+- ignore:/j/jquery/jquery-ui-1.7.1.custom.min.js
+- ignore:/j/jquery/jquery-ui.js
+- ignore:/j/jquery/jquery.browser.js
+- ignore:/j/jquery/jquery.charcounter.mod.js
+- ignore:/j/jquery/jquery.cookie.js
+- ignore:/j/jquery/jquery.countdown.js
+- ignore:/j/jquery/jquery.form.js
+- ignore:/j/jquery/jquery.jeegoocontext.mod.js
+- ignore:/j/jquery/jquery.js
+- ignore:/j/jquery/jquery.mousewheel.js
+- ignore:/j/jquery/jquery.placeholder.js
+- ignore:/j/jquery/jquery.pnotify.js
+- ignore:/j/jquery/jquery.scrollto.js
+- ignore:/j/jquery/jquery.tooltip.mod.js
+- ignore:/j/locator.js
+- ignore:/j/main.js
+- ignore:/j/main_v5.js
+- ignore:/j/map.js
+- ignore:/j/n/ui.js
+- ignore:/j/n/user_v2.js
+- ignore:/j/n/win.js
+- ignore:/j/ntp.js
+- ignore:/j/pages.js
+- ignore:/j/panel.js
+- ignore:/j/prototype.js
+- ignore:/j/quest.js
+- ignore:/j/settings.js
+- ignore:/j/shortkeys.js
+- ignore:/j/stats.js
+- ignore:/j/top.js
+- ignore:/j/topmenu.js
+- ignore:/j/transfer.js
+- ignore:/j/user_v2.js
+- ignore:/j/win.js

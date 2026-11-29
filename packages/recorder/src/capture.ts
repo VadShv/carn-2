@@ -28,7 +28,7 @@ async function main() {
     channel: CHANNEL,
     headless: HEADLESS,
     viewport: { width: 1280, height: 900 },
-    recordHar: { path: HAR_FILE, mode: DISCOVER ? 'overwrite' : 'append' },
+    recordHar: { path: HAR_FILE, mode: 'full' },
     storageState: STORAGE_STATE,
     args: ['--disable-blink-features=AutomationControlled'],
   });

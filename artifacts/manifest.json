@@ -1,0 +1,2270 @@
+[
+  {
+    "name": "01_00_game_main",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/01_00_game_main.full.png",
+    "dom": "01_00_game_main",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+        "name": "01_00_game_main__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.12196836638370978",
+        "name": "01_00_game_main__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978",
+        "name": "01_00_game_main__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/main.pl?fromenter=1&0.12196836638370978",
+        "name": "01_00_game_main__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.12196836638370978",
+        "name": "01_00_game_main__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.12196836638370978",
+        "name": "01_00_game_main__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.12196836638370978",
+        "name": "01_00_game_main__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "01_00_game_main__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.46717202787380285",
+        "name": "01_00_game_main__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:39.394Z"
+  },
+  {
+    "name": "02_menu_root",
+    "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#info",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/02_menu_root.full.png",
+    "dom": "02_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+        "name": "02_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.12196836638370978",
+        "name": "02_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978",
+        "name": "02_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#info",
+        "name": "02_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.12196836638370978",
+        "name": "02_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.12196836638370978",
+        "name": "02_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.12196836638370978",
+        "name": "02_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "02_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.46717202787380285",
+        "name": "02_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:41.220Z"
+  },
+  {
+    "name": "03_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/03_menu_root_tab_root.full.png",
+    "dom": "03_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+        "name": "03_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.12196836638370978",
+        "name": "03_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978",
+        "name": "03_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#info",
+        "name": "03_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.12196836638370978",
+        "name": "03_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.12196836638370978",
+        "name": "03_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.12196836638370978",
+        "name": "03_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "03_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.46717202787380285",
+        "name": "03_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:43.305Z"
+  },
+  {
+    "name": "04_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/04_menu_root_tab_root.full.png",
+    "dom": "04_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.36241642779564",
+        "name": "04_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.12196836638370978",
+        "name": "04_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978",
+        "name": "04_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#info",
+        "name": "04_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.12196836638370978",
+        "name": "04_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.12196836638370978",
+        "name": "04_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.12196836638370978",
+        "name": "04_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "04_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.46717202787380285",
+        "name": "04_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:45.121Z"
+  },
+  {
+    "name": "05_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/05_menu_root_tab_root.full.png",
+    "dom": "05_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+        "name": "05_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.6942337729553137",
+        "name": "05_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.6942337729553137",
+        "name": "05_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/main.pl?fromenter=1&0.6942337729553137",
+        "name": "05_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.6942337729553137",
+        "name": "05_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.6942337729553137",
+        "name": "05_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.6942337729553137",
+        "name": "05_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "05_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.7775826065452361",
+        "name": "05_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:47.506Z"
+  },
+  {
+    "name": "06_menu_root",
+    "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#char",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/06_menu_root.full.png",
+    "dom": "06_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+        "name": "06_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.6942337729553137",
+        "name": "06_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.6942337729553137",
+        "name": "06_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#char",
+        "name": "06_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.6942337729553137",
+        "name": "06_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.6942337729553137",
+        "name": "06_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.6942337729553137",
+        "name": "06_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "06_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.7775826065452361",
+        "name": "06_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:49.429Z"
+  },
+  {
+    "name": "07_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/07_menu_root_tab_root.full.png",
+    "dom": "07_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+        "name": "07_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.6942337729553137",
+        "name": "07_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.6942337729553137",
+        "name": "07_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#char",
+        "name": "07_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.6942337729553137",
+        "name": "07_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.6942337729553137",
+        "name": "07_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.6942337729553137",
+        "name": "07_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "07_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.7775826065452361",
+        "name": "07_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:51.277Z"
+  },
+  {
+    "name": "08_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/08_menu_root_tab_root.full.png",
+    "dom": "08_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.7131943250435147",
+        "name": "08_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.6942337729553137",
+        "name": "08_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.6942337729553137",
+        "name": "08_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#char",
+        "name": "08_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.6942337729553137",
+        "name": "08_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.6942337729553137",
+        "name": "08_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.6942337729553137",
+        "name": "08_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "08_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.7775826065452361",
+        "name": "08_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:53.075Z"
+  },
+  {
+    "name": "09_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/09_menu_root_tab_root.full.png",
+    "dom": "09_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+        "name": "09_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.45422436185767134",
+        "name": "09_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.45422436185767134",
+        "name": "09_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/main.pl?fromenter=1&0.45422436185767134",
+        "name": "09_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.45422436185767134",
+        "name": "09_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.45422436185767134",
+        "name": "09_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.45422436185767134",
+        "name": "09_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "09_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.9882384044227378",
+        "name": "09_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:55.519Z"
+  },
+  {
+    "name": "10_menu_root",
+    "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#refresh",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/10_menu_root.full.png",
+    "dom": "10_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+        "name": "10_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.45422436185767134",
+        "name": "10_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.45422436185767134",
+        "name": "10_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#refresh",
+        "name": "10_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.45422436185767134",
+        "name": "10_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.45422436185767134",
+        "name": "10_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.45422436185767134",
+        "name": "10_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "10_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.9882384044227378",
+        "name": "10_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:57.458Z"
+  },
+  {
+    "name": "11_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/11_menu_root_tab_root.full.png",
+    "dom": "11_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+        "name": "11_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.45422436185767134",
+        "name": "11_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.45422436185767134",
+        "name": "11_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#refresh",
+        "name": "11_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.45422436185767134",
+        "name": "11_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.45422436185767134",
+        "name": "11_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.45422436185767134",
+        "name": "11_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "11_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.9882384044227378",
+        "name": "11_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:11:59.398Z"
+  },
+  {
+    "name": "12_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/12_menu_root_tab_root.full.png",
+    "dom": "12_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.524239548531268",
+        "name": "12_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.45422436185767134",
+        "name": "12_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.45422436185767134",
+        "name": "12_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.12196836638370978#refresh",
+        "name": "12_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.45422436185767134",
+        "name": "12_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.45422436185767134",
+        "name": "12_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.45422436185767134",
+        "name": "12_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "12_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.9882384044227378",
+        "name": "12_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:01.182Z"
+  },
+  {
+    "name": "13_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/13_menu_root_tab_root.full.png",
+    "dom": "13_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "13_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "13_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "13_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/main.pl?fromenter=1&0.08872313146527366",
+        "name": "13_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "13_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "13_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "13_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "13_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "13_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:03.605Z"
+  },
+  {
+    "name": "14_menu_root",
+    "url": "http://lutecia.carnage.com.ru/locator.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/14_menu_root.full.png",
+    "dom": "14_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "14_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "14_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "14_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/locator.pl",
+        "name": "14_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "14_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "14_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "14_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "14_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "14_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:06.046Z"
+  },
+  {
+    "name": "15_menu_root",
+    "url": "http://lutecia.carnage.com.ru/faq.pl?cmd=exp.show",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/15_menu_root.full.png",
+    "dom": "15_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "15_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "15_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "15_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/faq.pl?cmd=exp.show",
+        "name": "15_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "15_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "15_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "15_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "15_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "15_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:08.124Z"
+  },
+  {
+    "name": "16_menu_root",
+    "url": "http://lutecia.carnage.com.ru/faq.pl?cmd=exppets.show",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/16_menu_root.full.png",
+    "dom": "16_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "16_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "16_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "16_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/faq.pl?cmd=exppets.show",
+        "name": "16_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "16_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "16_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "16_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "16_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "16_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:10.001Z"
+  },
+  {
+    "name": "17_menu_root",
+    "url": "http://lutecia.carnage.com.ru/map.pl?action=map",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/17_menu_root.full.png",
+    "dom": "17_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "17_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "17_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "17_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/map.pl?action=map",
+        "name": "17_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "17_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "17_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "17_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "17_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "17_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:12.251Z"
+  },
+  {
+    "name": "18_menu_root",
+    "url": "http://lutecia.carnage.com.ru/char.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/18_menu_root.full.png",
+    "dom": "18_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "18_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "18_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "18_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/char.pl",
+        "name": "18_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "18_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "18_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "18_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "18_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "18_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:14.283Z"
+  },
+  {
+    "name": "19_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/19_menu_root_tab_root.full.png",
+    "dom": "19_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "19_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "19_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "19_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/char.pl",
+        "name": "19_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "19_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "19_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "19_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "19_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "19_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:16.155Z"
+  },
+  {
+    "name": "20_menu_root_tab_root",
+    "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/20_menu_root_tab_root.full.png",
+    "dom": "20_menu_root_tab_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "20_menu_root_tab_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "20_menu_root_tab_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "20_menu_root_tab_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/char.pl",
+        "name": "20_menu_root_tab_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "20_menu_root_tab_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "20_menu_root_tab_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "20_menu_root_tab_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "20_menu_root_tab_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "20_menu_root_tab_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:18.020Z"
+  },
+  {
+    "name": "21_menu_root",
+    "url": "http://lutecia.carnage.com.ru/zayavka.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/21_menu_root.full.png",
+    "dom": "21_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "21_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "21_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "21_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/zayavka.pl",
+        "name": "21_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "21_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "21_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "21_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "21_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "21_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:20.041Z"
+  },
+  {
+    "name": "22_menu_root",
+    "url": "http://lutecia.carnage.com.ru/questbook.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/22_menu_root.full.png",
+    "dom": "22_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "22_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "22_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "22_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/questbook.pl",
+        "name": "22_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "22_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "22_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "22_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "22_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "22_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:22.238Z"
+  },
+  {
+    "name": "23_menu_root",
+    "url": "http://lutecia.carnage.com.ru/bank.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/23_menu_root.full.png",
+    "dom": "23_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "23_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "23_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "23_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/bank.pl",
+        "name": "23_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "23_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "23_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "23_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "23_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "23_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:25.012Z"
+  },
+  {
+    "name": "24_menu_root",
+    "url": "http://lutecia.carnage.com.ru/stats.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/24_menu_root.full.png",
+    "dom": "24_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "24_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "24_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "24_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/stats.pl",
+        "name": "24_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "24_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "24_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "24_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "24_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "24_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:27.316Z"
+  },
+  {
+    "name": "25_menu_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/25_menu_root.full.png",
+    "dom": "25_menu_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "25_menu_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "25_menu_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "25_menu_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl",
+        "name": "25_menu_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "25_menu_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "25_menu_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "25_menu_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "25_menu_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "25_menu_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:29.714Z"
+  },
+  {
+    "name": "26_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=anketa.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/26_inner_root.full.png",
+    "dom": "26_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "26_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "26_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "26_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=anketa.show&0.898602240786126",
+        "name": "26_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "26_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "26_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "26_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "26_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "26_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:31.613Z"
+  },
+  {
+    "name": "27_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=security.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/27_inner_root.full.png",
+    "dom": "27_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "27_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "27_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "27_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=security.show&0.898602240786126",
+        "name": "27_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "27_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "27_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "27_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "27_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "27_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:33.481Z"
+  },
+  {
+    "name": "28_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=options.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/28_inner_root.full.png",
+    "dom": "28_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "28_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "28_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "28_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=options.show&0.898602240786126",
+        "name": "28_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "28_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "28_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "28_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "28_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "28_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:35.395Z"
+  },
+  {
+    "name": "29_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=obraz.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/29_inner_root.full.png",
+    "dom": "29_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "29_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "29_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "29_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=obraz.show&0.898602240786126",
+        "name": "29_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "29_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "29_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "29_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "29_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "29_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:37.884Z"
+  },
+  {
+    "name": "30_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=mail.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/30_inner_root.full.png",
+    "dom": "30_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "30_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "30_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "30_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=mail.show&0.898602240786126",
+        "name": "30_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "30_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "30_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "30_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "30_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "30_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:39.773Z"
+  },
+  {
+    "name": "31_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=attaches.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/31_inner_root.full.png",
+    "dom": "31_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "31_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "31_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "31_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=attaches.show&0.898602240786126",
+        "name": "31_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "31_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "31_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "31_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "31_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "31_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:41.616Z"
+  },
+  {
+    "name": "32_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=panel.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/32_inner_root.full.png",
+    "dom": "32_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "32_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "32_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "32_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=panel.show&0.898602240786126",
+        "name": "32_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "32_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "32_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "32_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "32_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "32_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:43.528Z"
+  },
+  {
+    "name": "33_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=pmenu.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/33_inner_root.full.png",
+    "dom": "33_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "33_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "33_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "33_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=pmenu.show&0.898602240786126",
+        "name": "33_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "33_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "33_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "33_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "33_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "33_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:45.510Z"
+  },
+  {
+    "name": "34_inner_root",
+    "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=user_channels.show&0.898602240786126",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/34_inner_root.full.png",
+    "dom": "34_inner_root",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "34_inner_root__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "34_inner_root__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "34_inner_root__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/settings.pl?cmd=user_channels.show&0.898602240786126",
+        "name": "34_inner_root__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "34_inner_root__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "34_inner_root__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "34_inner_root__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "34_inner_root__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "34_inner_root__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:47.523Z"
+  },
+  {
+    "name": "35_pl_main.pl",
+    "url": "http://lutecia.carnage.com.ru/main.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/35_pl_main.pl.full.png",
+    "dom": "35_pl_main.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "35_pl_main.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "35_pl_main.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "35_pl_main.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/main.pl",
+        "name": "35_pl_main.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "35_pl_main.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "35_pl_main.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "35_pl_main.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "35_pl_main.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "35_pl_main.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:49.506Z"
+  },
+  {
+    "name": "36_pl_chr.pl",
+    "url": "http://lutecia.carnage.com.ru/chr.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/36_pl_chr.pl.full.png",
+    "dom": "36_pl_chr.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "36_pl_chr.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "36_pl_chr.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "36_pl_chr.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/chr.pl",
+        "name": "36_pl_chr.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "36_pl_chr.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "36_pl_chr.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "36_pl_chr.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "36_pl_chr.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "36_pl_chr.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:51.277Z"
+  },
+  {
+    "name": "37_pl_map.pl",
+    "url": "http://lutecia.carnage.com.ru/map.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/37_pl_map.pl.full.png",
+    "dom": "37_pl_map.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "37_pl_map.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "37_pl_map.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "37_pl_map.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/map.pl",
+        "name": "37_pl_map.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "37_pl_map.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "37_pl_map.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "37_pl_map.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "37_pl_map.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "37_pl_map.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:53.397Z"
+  },
+  {
+    "name": "38_pl_top.pl",
+    "url": "http://lutecia.carnage.com.ru/top.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/38_pl_top.pl.full.png",
+    "dom": "38_pl_top.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "38_pl_top.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "38_pl_top.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "38_pl_top.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "38_pl_top.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "38_pl_top.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "38_pl_top.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "38_pl_top.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "38_pl_top.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "38_pl_top.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:55.243Z"
+  },
+  {
+    "name": "39_pl_panel.pl",
+    "url": "http://lutecia.carnage.com.ru/panel.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/39_pl_panel.pl.full.png",
+    "dom": "39_pl_panel.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "39_pl_panel.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "39_pl_panel.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "39_pl_panel.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/panel.pl",
+        "name": "39_pl_panel.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "39_pl_panel.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "39_pl_panel.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "39_pl_panel.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "39_pl_panel.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "39_pl_panel.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:57.184Z"
+  },
+  {
+    "name": "40_pl_button.pl",
+    "url": "http://lutecia.carnage.com.ru/button.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/40_pl_button.pl.full.png",
+    "dom": "40_pl_button.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "40_pl_button.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "40_pl_button.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "40_pl_button.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/button.pl",
+        "name": "40_pl_button.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "40_pl_button.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "40_pl_button.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "40_pl_button.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "40_pl_button.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "40_pl_button.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:12:58.993Z"
+  },
+  {
+    "name": "41_pl_faq.pl",
+    "url": "http://lutecia.carnage.com.ru/faq.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/41_pl_faq.pl.full.png",
+    "dom": "41_pl_faq.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "41_pl_faq.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "41_pl_faq.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "41_pl_faq.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/faq.pl",
+        "name": "41_pl_faq.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "41_pl_faq.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "41_pl_faq.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "41_pl_faq.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "41_pl_faq.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "41_pl_faq.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:13:01.215Z"
+  },
+  {
+    "name": "42_pl_npc.pl",
+    "url": "http://lutecia.carnage.com.ru/npc.pl",
+    "screenshot": "/home/astra/carn-2/artifacts/screenshots/42_pl_npc.pl.full.png",
+    "dom": "42_pl_npc.pl",
+    "frames": [
+      {
+        "index": 0,
+        "url": "http://lutecia.carnage.com.ru/carnage.pl?0.8224058724161024",
+        "name": "42_pl_npc.pl__f0"
+      },
+      {
+        "index": 1,
+        "url": "http://lutecia.carnage.com.ru/panel.pl?0.08872313146527366",
+        "name": "42_pl_npc.pl__f1"
+      },
+      {
+        "index": 2,
+        "url": "http://lutecia.carnage.com.ru/menu.pl?0.08872313146527366",
+        "name": "42_pl_npc.pl__f2"
+      },
+      {
+        "index": 3,
+        "url": "http://lutecia.carnage.com.ru/map.pl?0.442178693352602",
+        "name": "42_pl_npc.pl__f3"
+      },
+      {
+        "index": 4,
+        "url": "http://lutecia.carnage.com.ru/ch/html/ch_frames.html?0.08872313146527366",
+        "name": "42_pl_npc.pl__f4"
+      },
+      {
+        "index": 5,
+        "url": "http://lutecia.carnage.com.ru/ch/html/online.html?0.08872313146527366",
+        "name": "42_pl_npc.pl__f5"
+      },
+      {
+        "index": 6,
+        "url": "http://lutecia.carnage.com.ru/button.pl?0.08872313146527366",
+        "name": "42_pl_npc.pl__f6"
+      },
+      {
+        "index": 7,
+        "url": "http://lutecia.carnage.com.ru/top.pl",
+        "name": "42_pl_npc.pl__f7"
+      },
+      {
+        "index": 8,
+        "url": "http://lutecia.carnage.com.ru/ch.pl?0.865557737311418",
+        "name": "42_pl_npc.pl__f8"
+      }
+    ],
+    "capturedAt": "2026-11-29T17:13:03.755Z"
+  }
+]

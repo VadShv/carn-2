@@ -8,7 +8,9 @@
   ],
   "scripts": {
     "login": "npm run login -w @carn2/recorder",
+    "live": "npm run live -w @carn2/recorder",
     "capture": "npm run capture -w @carn2/recorder",
+    "screens": "npm run screens -w @carn2/recorder",
     "discover": "npm run discover -w @carn2/recorder",
     "codegen": "npm run codegen -w @carn2/recorder",
     "api:spec": "npm run api:spec -w @carn2/recorder",

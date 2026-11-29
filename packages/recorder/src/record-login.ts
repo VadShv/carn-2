@@ -21,7 +21,7 @@ async function main() {
     channel: CHANNEL,
     headless: false,
     viewport: { width: 1280, height: 900 },
-    recordHar: { path: HAR_FILE, mode: 'overwrite' },
+    recordHar: { path: HAR_FILE, mode: 'full' },
     args: ['--disable-blink-features=AutomationControlled'],
   });
 

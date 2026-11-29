@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // src/ -> recorder/ -> packages/ -> carn-2 root
-export const ROOT = path.resolve(here, '..', '..');
+export const ROOT = path.resolve(here, '..', '..', '..');
 
 export const ARTIFACTS = path.join(ROOT, 'artifacts');
 export const PROFILE_DIR = path.join(ARTIFACTS, 'profile');

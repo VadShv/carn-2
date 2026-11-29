@@ -1,0 +1,9 @@
+{
+  "name": "@carn2/server",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'server: собирается на Фазе 3 (референс ~/carnage-game, см. PLAN.md)'",
+    "build": "echo 'server: TODO Фаза 3'"
+  }
+}

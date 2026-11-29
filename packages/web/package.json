@@ -1,0 +1,9 @@
+{
+  "name": "@carn2/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'web: собирается на Фазе 3 по артефактам записи (см. PLAN.md)'",
+    "build": "echo 'web: TODO Фаза 3'"
+  }
+}

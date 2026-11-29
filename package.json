@@ -1,0 +1,22 @@
+{
+  "name": "carn-2",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Clone of MMORPG Carnage (carnage.com.ru) — record-and-rebuild approach",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "login": "npm run login -w @carn2/recorder",
+    "capture": "npm run capture -w @carn2/recorder",
+    "discover": "npm run discover -w @carn2/recorder",
+    "codegen": "npm run codegen -w @carn2/recorder",
+    "api:spec": "npm run api:spec -w @carn2/recorder",
+    "mock:start": "npm run mock:start -w @carn2/mock",
+    "web:dev": "npm run dev -w @carn2/web",
+    "server:dev": "npm run dev -w @carn2/server"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

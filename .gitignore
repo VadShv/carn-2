@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+build/
+*.log
+.DS_Store
+
+# recording artifacts (keep structure, ignore content)
+artifacts/profile/
+artifacts/screenshots/
+artifacts/dom/
+artifacts/capture.har
+artifacts/storageState.json
+artifacts/screen-catalog.json
+artifacts/.done-login
+artifacts/ws/

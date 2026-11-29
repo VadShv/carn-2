@@ -1,0 +1,21 @@
+{
+  "name": "@carn2/recorder",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "tsx src/record-login.ts",
+    "capture": "tsx src/capture.ts",
+    "discover": "tsx src/capture.ts --discover",
+    "codegen": "playwright codegen https://www.carnage.com.ru/",
+    "api:spec": "python3 ../../tools/mitmproxy2swagger/run.py ../../artifacts/capture.har -o ../../artifacts/openapi.yaml -p https://www.carnage.com.ru"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "@types/node": "^22.9.0"
+  }
+}

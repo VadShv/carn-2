@@ -79,27 +79,195 @@ export async function getMap(): Promise<unknown> {
 export async function move(to: string): Promise<unknown> {
   return post("/map/move", { to });
 }
-export async function getZayavka(): Promise<unknown> {
-  return get("/zayavka");
+// === Shop ===
+export interface ShopItem {
+  defId: string;
+  name: string;
+  price: number;
+  lvl?: number;
+  slot?: string;
+  stats?: string;
 }
-export async function createZayavka(body: unknown): Promise<unknown> {
-  return post("/zayavka/create", body);
+export interface ShopResponse { items: ShopItem[]; }
+export async function getShop(): Promise<ShopResponse> {
+  return get("/shop");
 }
-export async function joinZayavka(id: string): Promise<unknown> {
-  return post("/zayavka/join", { id });
+
+// === Rankings ===
+export interface TopPlayer {
+  id: string;
+  name: string;
+  level: number;
+  class: string;
+  align?: string;
+  exp?: number;
 }
-export async function getBank(): Promise<unknown> {
+export interface TopResponse { players: TopPlayer[]; }
+export async function getTop(): Promise<TopResponse> {
+  return get("/top");
+}
+
+// === Bank ===
+export interface BankResponse { gold: number; bank: number; location?: string; }
+export interface BankOpResponse { gold: number; bank: number; }
+export async function getBank(): Promise<BankResponse> {
   return get("/bank");
 }
-export async function getStats(): Promise<unknown> {
-  return get("/stats");
+export async function bankDeposit(amount: number): Promise<BankOpResponse> {
+  return post("/bank/deposit", { amount });
 }
-export async function getSettings(): Promise<unknown> {
+export async function bankWithdraw(amount: number): Promise<BankOpResponse> {
+  return post("/bank/withdraw", { amount });
+}
+export async function bankTransfer(to: string, amount: number): Promise<BankOpResponse> {
+  return post("/bank/transfer", { to, amount });
+}
+
+// === Settings ===
+export interface Anketa {
+  name: string;
+  deviz: string;
+  birthday: string;
+  sex: string;
+  city: string;
+  icq: string;
+  hideinfo: number;
+}
+export interface SettingsResponse {
+  character?: { name: string; deviz?: string; birthday?: string };
+  anketa?: Partial<Anketa>;
+  security?: { email?: string };
+  options?: { translit?: number; sound?: number; nochat?: number };
+}
+export interface SaveSettingsResponse { ok: boolean; }
+export async function getSettings(): Promise<SettingsResponse> {
   return get("/settings");
 }
-export async function getNpc(): Promise<unknown> {
+export async function saveSettings(body: Record<string, unknown>): Promise<SaveSettingsResponse> {
+  return post("/settings/save", body);
+}
+
+// === Quests ===
+export interface Quest {
+  id: string;
+  title: string;
+  desc?: string;
+  status?: "available" | "active" | "done";
+  reward?: string;
+  progress?: string;
+}
+export interface QuestResponse { quests: Quest[]; }
+export async function getQuests(): Promise<QuestResponse> {
+  return get("/quests");
+}
+export async function acceptQuest(id: string): Promise<QuestResponse> {
+  return post("/quests/accept", { id });
+}
+export async function completeQuest(id: string): Promise<QuestResponse> {
+  return post("/quests/complete", { id });
+}
+
+// === Player profile ===
+export interface PlayerProfile {
+  id: string;
+  name: string;
+  level: number;
+  class: string;
+  align: string;
+  exp: number;
+  hpNow: number;
+  hpAll: number;
+  gold: number;
+  base?: { sila: number; lovkost: number; intua: number; vinosl: number };
+  equipment?: { slot: string; name: string }[];
+  locationId?: string;
+  deviz?: string;
+}
+export async function getPlayer(id: string): Promise<PlayerProfile> {
+  return get(`/player/${encodeURIComponent(id)}`);
+}
+
+// === Mail ===
+export interface MailMsg {
+  id: string;
+  from: string;
+  to?: string;
+  subject?: string;
+  text: string;
+  at: number;
+  read: boolean;
+}
+export interface MailResponse { messages: MailMsg[]; }
+export async function getMail(): Promise<MailResponse> {
+  return get("/mail");
+}
+export async function sendMail(body: { to: string; subject?: string; text: string }): Promise<MailResponse> {
+  return post("/mail/send", body);
+}
+export async function readMail(id: string): Promise<MailResponse> {
+  return post("/mail/read", { id });
+}
+
+// === Exp table ===
+export interface ExpRow { level: number; exp: number; total: number; }
+export interface ExpTableResponse { table: ExpRow[]; }
+export async function getExpTable(): Promise<ExpTableResponse> {
+  return get("/exp-table");
+}
+
+// === Zayavka (fight applications) ===
+export interface ZayavkaApp {
+  id: string;
+  by: string;
+  level: number;
+  type: string;
+  teamSize?: number;
+  comment?: string;
+  minLevel?: number;
+  maxLevel?: number;
+  timeout?: number;
+}
+export interface ZayavkaResponse { applications: ZayavkaApp[]; }
+export async function getZayavka(): Promise<ZayavkaResponse> {
+  return get("/zayavka");
+}
+export async function createZayavka(body: Record<string, unknown>): Promise<ZayavkaResponse> {
+  return post("/zayavka/create", body);
+}
+export async function joinZayavka(id: string): Promise<ZayavkaResponse> {
+  return post("/zayavka/join", { id });
+}
+
+// === NPC ===
+export interface NpcInfo {
+  id: string;
+  name: string;
+  type: string;
+  text?: string;
+  dialog?: string;
+  actions?: { id: string; label: string }[];
+}
+export interface NpcListResponse { npcs: NpcInfo[]; }
+export async function getNpcList(): Promise<NpcListResponse> {
   return get("/npc");
 }
-export async function getQuestbook(): Promise<unknown> {
-  return get("/questbook");
+export async function getNpc(id: string): Promise<NpcInfo> {
+  return get(`/npc/${encodeURIComponent(id)}`);
+}
+export async function postNpc(id: string, body: Record<string, unknown>): Promise<NpcInfo> {
+  return post(`/npc/${encodeURIComponent(id)}`, body);
+}
+
+// === Craft ===
+export interface CraftRecipeView {
+  id: string;
+  label: string;
+  result: string;
+  resultName?: string;
+  resultQty: number;
+  inputs: { defId: string; name?: string; qty: number }[];
+}
+export interface CraftResponse { recipes: CraftRecipeView[]; }
+export async function getCraft(): Promise<CraftResponse> {
+  return get("/craft");
 }

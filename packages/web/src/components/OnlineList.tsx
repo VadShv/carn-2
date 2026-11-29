@@ -5,10 +5,12 @@ export function OnlineList({
   online,
   selfId,
   send,
+  onProfile,
 }: {
   online: PlayerView[];
   selfId?: string;
   send: (m: ClientMessage) => void;
+  onProfile?: (id: string) => void;
 }) {
   return (
     <div className="panel">
@@ -19,7 +21,13 @@ export function OnlineList({
           return (
             <li key={p.id}>
               <span style={{ flex: 1 }}>
-                <b className={isSelf ? "accent" : undefined}>{p.name}</b>{" "}
+                {onProfile && !isSelf ? (
+                  <a onClick={() => onProfile(p.id)} style={{ cursor: "pointer" }}>
+                    <b>{p.name}</b>
+                  </a>
+                ) : (
+                  <b className={isSelf ? "accent" : undefined}>{p.name}</b>
+                )}{" "}
                 <span className="lvl">[{p.level}]</span>
               </span>
               {!isSelf && (

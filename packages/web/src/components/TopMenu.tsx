@@ -3,19 +3,29 @@
 export type TabId =
   | "location"
   | "inventory"
+  | "shop"
+  | "craft"
   | "zayavka"
   | "questbook"
+  | "rankings"
+  | "mail"
   | "bank"
   | "stats"
+  | "exp-table"
   | "settings";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "location", label: "Локация" },
   { id: "inventory", label: "Инвентарь" },
+  { id: "shop", label: "Магазин" },
+  { id: "craft", label: "Крафт" },
   { id: "zayavka", label: "Поединки" },
   { id: "questbook", label: "Задания" },
+  { id: "rankings", label: "Топ" },
+  { id: "mail", label: "Почта" },
   { id: "bank", label: "Банк" },
   { id: "stats", label: "Навыки" },
+  { id: "exp-table", label: "Опыт" },
   { id: "settings", label: "Настройки" },
 ];
 

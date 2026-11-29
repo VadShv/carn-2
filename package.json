@@ -17,7 +17,8 @@
     "api:spec": "npm run api:spec -w @carn2/recorder",
     "mock:start": "npm run mock:start -w @carn2/mock",
     "web:dev": "npm run dev -w @carn2/web",
-    "server:dev": "npm run dev -w @carnage/server"
+    "server:dev": "npm run dev -w @carnage/server",
+    "test": "npm run test -w @carnage/shared"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

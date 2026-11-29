@@ -53,3 +53,32 @@ export async function saveBattleLog(combatants: { name: string; team: number }[]
 }
 export async function getBattleLogs(): Promise<BattleLogRow[]> { return battleLogs.slice(-50); }
 
+export interface MailMsg { id: string; from: string; to: string; subject: string; body: string; read: boolean; at: number; }
+const mail = new Map<string, MailMsg[]>();
+export async function getMail(charId: string): Promise<MailMsg[]> { return mail.get(charId) ?? []; }
+export async function sendMail(from: string, to: string, subject: string, body: string): Promise<MailMsg> {
+  const msg: MailMsg = { id: uid(), from, to, subject, body, read: false, at: Date.now() };
+  const arr = mail.get(to) ?? []; arr.push(msg); mail.set(to, arr); return msg;
+}
+export async function markMailRead(charId: string, msgId: string): Promise<void> {
+  const arr = mail.get(charId) ?? []; const m = arr.find((x) => x.id === msgId); if (m) m.read = true;
+}
+
+export async function getTopCharacters(limit = 20): Promise<Character[]> {
+  return [...characters.values()].sort((a, b) => b.exp - a.exp).slice(0, limit);
+}
+
+export async function getCharacterByName(name: string): Promise<Character | null> {
+  const lower = name.toLowerCase();
+  for (const c of characters.values()) if (c.name.toLowerCase() === lower) return c;
+  return null;
+}
+
+export interface QuestState { questId: string; status: "available" | "active" | "done"; }
+const quests = new Map<string, QuestState[]>();
+export async function getQuests(charId: string): Promise<QuestState[]> { return quests.get(charId) ?? []; }
+export async function acceptQuest(charId: string, questId: string): Promise<void> {
+  const arr = quests.get(charId) ?? []; if (!arr.some((q) => q.questId === questId)) arr.push({ questId, status: "active" });
+  quests.set(charId, arr);
+}
+

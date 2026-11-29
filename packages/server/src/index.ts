@@ -3,8 +3,9 @@ import express from "express";
 import cors from "cors";
 import type { Align, ClassId, InventoryItem } from "@carnage/shared";
 import {
-  CLASS_BASE, CLASS_LABEL, startingInventory, deriveStats, levelFromExp,
+  CLASS_BASE, CLASS_LABEL, startingInventory, deriveStats, levelFromExp, expForLevel,
   itemDef, ITEM_DEFS, equipItem, unequipItem, location, canMoveTo, LOCATIONS,
+  addItem, CRAFT_RECIPES, canCraft, craft as craftItems,
 } from "@carnage/shared";
 import { comparePassword, hashPassword, signToken, verifyToken } from "./auth.js";
 import * as db from "./db.js";
@@ -155,6 +156,165 @@ app.get("/api/online/:location", (req, res) => {
 
 app.get("/api/items", (_req, res) => {
   res.json({ items: Object.values(ITEM_DEFS) });
+});
+
+// === SHOP ===
+app.get("/api/shop", authMiddleware, (req: AuthedReq, res) => {
+  const shopItems = Object.values(ITEM_DEFS).filter((d) => d.price !== undefined).map((d) => ({ defId: d.id, name: d.name, price: d.price, slot: d.slot }));
+  res.json({ items: shopItems });
+});
+app.get("/api/shop/:location", authMiddleware, (req, res) => {
+  const shopItems = Object.values(ITEM_DEFS).filter((d) => d.price !== undefined).map((d) => ({ defId: d.id, name: d.name, price: d.price, slot: d.slot }));
+  res.json({ location: req.params.location, items: shopItems });
+});
+app.post("/api/shop/buy", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const defId = req.body.defId as string;
+  const def = itemDef(defId);
+  if (!def || def.price === undefined) return res.status(400).json({ error: "Нет такого товара." });
+  if (c.gold < def.price) return res.status(400).json({ error: "Недостаточно золота." });
+  c.gold -= def.price;
+  let inv = await db.getInventory(c.id);
+  inv = addItem(inv, defId, 1);
+  await db.saveInventory(c.id, inv); await db.saveCharacter(c);
+  res.json({ inventory: inv, character: c, derived: deriveStats(c.base, c.level, inv) });
+});
+app.post("/api/shop/sell", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  let inv = await db.getInventory(c.id);
+  const item = inv.find((i) => i.uid === req.body.uid);
+  if (!item || item.equipped) return res.status(400).json({ error: "Нельзя продать." });
+  const def = itemDef(item.defId);
+  const price = def?.price ? Math.floor(def.price / 2) : 1;
+  c.gold += price * item.qty;
+  inv = inv.filter((i) => i.uid !== req.body.uid);
+  await db.saveInventory(c.id, inv); await db.saveCharacter(c);
+  res.json({ inventory: inv, character: c, derived: deriveStats(c.base, c.level, inv) });
+});
+
+// === CRAFT ===
+app.get("/api/craft", (_req, res) => {
+  res.json({ recipes: CRAFT_RECIPES });
+});
+app.get("/api/craft/:location", (_req, res) => {
+  res.json({ recipes: CRAFT_RECIPES });
+});
+app.post("/api/craft", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const recipeId = req.body.recipeId as string;
+  const recipe = CRAFT_RECIPES.find((r) => r.id === recipeId);
+  if (!recipe) return res.status(400).json({ error: "Нет такого рецепта." });
+  let inv = await db.getInventory(c.id);
+  if (!canCraft(inv, recipe)) return res.status(400).json({ error: "Не хватает ресурсов." });
+  inv = craftItems(inv, recipe);
+  await db.saveInventory(c.id, inv);
+  res.json({ inventory: inv, derived: deriveStats(c.base, c.level, inv) });
+});
+
+// === BANK OPS ===
+app.post("/api/bank/deposit", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const amt = Number(req.body.amount);
+  if (amt <= 0 || c.gold < amt) return res.status(400).json({ error: "Недостаточно золота." });
+  c.gold -= amt; (c as any).bankGold = ((c as any).bankGold ?? 0) + amt;
+  await db.saveCharacter(c);
+  res.json({ gold: c.gold, bankGold: (c as any).bankGold });
+});
+app.post("/api/bank/withdraw", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const amt = Number(req.body.amount);
+  const bankGold = (c as any).bankGold ?? 0;
+  if (amt <= 0 || bankGold < amt) return res.status(400).json({ error: "Недостаточно золота в банке." });
+  (c as any).bankGold = bankGold - amt; c.gold += amt;
+  await db.saveCharacter(c);
+  res.json({ gold: c.gold, bankGold: (c as any).bankGold });
+});
+
+// === SETTINGS SAVE ===
+app.post("/api/settings", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  (c as any).settings = { ...((c as any).settings ?? {}), ...req.body };
+  await db.saveCharacter(c);
+  res.json({ character: c });
+});
+
+// === RANKINGS / TOP ===
+app.get("/api/top", async (_req, res) => {
+  const top = await db.getTopCharacters(50);
+  res.json({ players: top.map((c, i) => ({ rank: i + 1, name: c.name, level: c.level, align: c.align, class: c.class, exp: c.exp })) });
+});
+
+// === PLAYER PROFILE ===
+app.get("/api/player/:name", async (req, res) => {
+  const c = await db.getCharacterByName(req.params.name);
+  if (!c) return res.status(404).json({ error: "Игрок не найден." });
+  const inv = await db.getInventory(c.id);
+  res.json({ character: c, derived: deriveStats(c.base, c.level, inv), levelInfo: levelFromExp(c.exp) });
+});
+
+// === MAIL ===
+app.get("/api/mail", authMiddleware, async (req: AuthedReq, res) => {
+  res.json({ messages: await db.getMail(req.charId!) });
+});
+app.post("/api/mail", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const { to, subject, body } = req.body as { to: string; subject: string; body: string };
+  const target = await db.getCharacterByName(to);
+  if (!target) return res.status(400).json({ error: "Получатель не найден." });
+  const msg = await db.sendMail(c.name, target.id, subject, body);
+  res.json({ message: msg });
+});
+app.post("/api/mail/:id/read", authMiddleware, async (req: AuthedReq, res) => {
+  await db.markMailRead(req.charId!, req.params.id);
+  res.json({ ok: true });
+});
+
+// === EXP TABLE ===
+app.get("/api/exp-table", (_req, res) => {
+  const table = Array.from({ length: 30 }, (_, i) => ({ level: i + 1, exp: expForLevel(i + 1) }));
+  res.json({ table });
+});
+
+// === QUESTS ===
+app.get("/api/quests", authMiddleware, async (req: AuthedReq, res) => {
+  res.json({ quests: await db.getQuests(req.charId!) });
+});
+app.post("/api/quests/:id/accept", authMiddleware, async (req: AuthedReq, res) => {
+  await db.acceptQuest(req.charId!, req.params.id);
+  res.json({ ok: true });
+});
+
+// === ZAYAVKA (fight applications) ===
+const zayavkas = new Map<string, { id: string; createdBy: string; level: number; createdAt: number; participants: string[] }>();
+app.post("/api/zayavka", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const id = `zay_${Date.now().toString(36)}`;
+  const z = { id, createdBy: c.name, level: c.level, createdAt: Date.now(), participants: [c.name] };
+  zayavkas.set(id, z);
+  res.json({ zayavka: z });
+});
+app.post("/api/zayavka/:id/join", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const z = zayavkas.get(req.params.id);
+  if (!z) return res.status(404).json({ error: "Заявка не найдена." });
+  if (!z.participants.includes(c.name)) z.participants.push(c.name);
+  res.json({ zayavka: z });
+});
+
+// === NPC DETAIL ===
+const NPC_DEFS: Record<string, { name: string; type: string; dialog: string[] }> = {
+  wooden_soldier: { name: "Деревянный солдат", type: "training", dialog: ["Готов к тренировке?", "Ударь меня!"] },
+  healer_npc: { name: "Целитель", type: "service", dialog: ["Я могу исцелить твои раны.", "Подойди ближе."] },
+};
+app.get("/api/npc/:id", (req, res) => {
+  const npc = NPC_DEFS[req.params.id];
+  if (!npc) return res.status(404).json({ error: "NPC не найден." });
+  res.json({ npc });
+});
+app.post("/api/npc/:id/talk", (req, res) => {
+  const npc = NPC_DEFS[req.params.id];
+  if (!npc) return res.status(404).json({ error: "NPC не найден." });
+  res.json({ npc, lines: npc.dialog });
 });
 
 app.get("/health", (_req, res) => res.json({ ok: true, classes: CLASSES.map((c) => ({ id: c, label: CLASS_LABEL[c], base: CLASS_BASE[c] })) }));

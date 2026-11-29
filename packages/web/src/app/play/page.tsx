@@ -14,11 +14,21 @@ import { OnlineList } from "@/components/OnlineList";
 import { TopMenu, type TabId } from "@/components/TopMenu";
 import { BankView } from "@/components/BankView";
 import { SettingsView } from "@/components/SettingsView";
+import { ShopView } from "@/components/ShopView";
+import { RankingsView } from "@/components/RankingsView";
+import { MailView } from "@/components/MailView";
+import { QuestbookView } from "@/components/QuestbookView";
+import { ExpTableView } from "@/components/ExpTableView";
+import { ZayavkaView } from "@/components/ZayavkaView";
+import { CraftView } from "@/components/CraftView";
+import { NpcDialog } from "@/components/NpcDialog";
+import { ProfileView } from "@/components/ProfileView";
 
 export default function PlayPage() {
   const router = useRouter();
   const { state, send, clearNotice } = useGame();
   const [tab, setTab] = useState<TabId>("location");
+  const [profileId, setProfileId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!getToken()) router.replace("/");
@@ -102,16 +112,23 @@ export default function PlayPage() {
         {state.battle ? (
           <BattlePanel battle={state.battle} battleLog={state.battleLog} send={send} />
         ) : tab === "location" ? (
-          <LocationView
-            locationId={state.location}
-            online={state.online}
-            cooldowns={state.cooldowns}
-            character={c}
-            inventory={state.inventory}
-            send={send}
-          />
+          <>
+            <LocationView
+              locationId={state.location}
+              online={state.online}
+              cooldowns={state.cooldowns}
+              character={c}
+              inventory={state.inventory}
+              send={send}
+            />
+            <NpcDialog send={send} />
+          </>
         ) : tab === "inventory" ? (
           <Inventory inventory={state.inventory} send={send} inShop={inShop} />
+        ) : tab === "shop" ? (
+          <ShopView character={c} inventory={state.inventory} send={send} />
+        ) : tab === "craft" ? (
+          <CraftView inventory={state.inventory} send={send} />
         ) : tab === "bank" ? (
           <BankView character={c} send={send} />
         ) : tab === "settings" ? (
@@ -119,57 +136,32 @@ export default function PlayPage() {
         ) : tab === "stats" ? (
           <CharacterSheet character={c} inventory={state.inventory} />
         ) : tab === "zayavka" ? (
-          <div className="panel">
-            <h3>Поединки</h3>
-            <div className="muted" style={{ marginBottom: 8 }}>
-              Вызовите игрока на дуэль или начните тренировочный бой.
-            </div>
-            <button onClick={() => send({ t: "botFight" })}>
-              Тренировочный бой с ботом
-            </button>
-            <h3 style={{ marginTop: 10 }}>Доступные противники</h3>
-            <table className="stat-table">
-              <tbody>
-                {state.online
-                  .filter((p) => p.id !== c.id)
-                  .map((p) => (
-                    <tr key={p.id}>
-                      <td className="val">
-                        {p.name} [{p.level}]
-                      </td>
-                      <td style={{ width: 70 }}>
-                        <button onClick={() => send({ t: "challenge", targetId: p.id })}>
-                          вызов
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                {state.online.length <= 1 && (
-                  <tr>
-                    <td className="muted">никого нет</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+          <ZayavkaView character={c} online={state.online} send={send} />
         ) : tab === "questbook" ? (
-          <div className="panel">
-            <h3>Задания</h3>
-            <div className="muted">Заданий пока нет. Исследуйте мир Карнажа!</div>
-          </div>
+          <QuestbookView />
+        ) : tab === "rankings" ? (
+          <RankingsView onProfile={setProfileId} />
+        ) : tab === "mail" ? (
+          <MailView />
+        ) : tab === "exp-table" ? (
+          <ExpTableView />
         ) : null}
       </div>
 
       {/* Right: stats + online */}
       <div className="area-right col">
         <CharacterSheet character={c} inventory={state.inventory} />
-        <OnlineList online={state.online} selfId={c.id} send={send} />
+        <OnlineList online={state.online} selfId={c.id} send={send} onProfile={setProfileId} />
       </div>
 
       {/* Bottom: chat */}
       <div className="area-chat">
         <ChatPanel chat={state.chat} send={send} />
       </div>
+
+      {profileId && (
+        <ProfileView id={profileId} onClose={() => setProfileId(null)} />
+      )}
     </div>
   );
 }

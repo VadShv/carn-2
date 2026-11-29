@@ -9,6 +9,7 @@
   "scripts": {
     "login": "npm run login -w @carn2/recorder",
     "live": "npm run live -w @carn2/recorder",
+    "deep": "npm run deep -w @carn2/recorder",
     "capture": "npm run capture -w @carn2/recorder",
     "screens": "npm run screens -w @carn2/recorder",
     "discover": "npm run discover -w @carn2/recorder",

@@ -6,6 +6,7 @@
   "scripts": {
     "login": "tsx src/record-login.ts",
     "live": "tsx src/live-capture.ts",
+    "deep": "tsx src/deep-capture.ts",
     "capture": "tsx src/capture.ts",
     "screens": "tsx src/capture-screens.ts",
     "discover": "tsx src/capture.ts --discover",

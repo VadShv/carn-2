@@ -16,16 +16,19 @@
 
 | Артефакт | Объём | Что |
 |---|---|---|
-| `screenshots/` | 86 PNG, 25M | full-page + viewport каждого экрана |
-| `dom/` | 381 HTML, 3.5M | DOM каждого фрейма каждого экрана |
-| `capture.har` | 38M | весь HTTP-трафик сессии |
-| `manifest.json` | 42 экрана | имя→url→скриншот→фреймы |
+| `screenshots/` | 420 PNG, 119M | full-page + viewport каждого экрана и состояния после действий |
+| `dom/` | 1818 HTML, 17M | DOM каждого фрейма каждого состояния |
+| `capture.har` | 201M | весь HTTP-трафик сессии (GET + POST) |
+| `manifest.json` | 136 состояний | имя→url→скриншот→фреймы |
 | `storageState.json` | 39 кук | сессия (id, session, city, …) |
-| `openapi-lutecia.yaml` | 8K | OpenAPI 3.0: 23 пути, 26 операций |
+| `openapi-lutecia.yaml` | 8K | OpenAPI 3.0: 23 пути, 26 операций (23 GET + 3 POST) |
 
-## 42 экрана (по `.pl`-эндпоинтам)
+## 136 состояний — экраны + упражнённые действия
 
-`main.pl` (центр. площадь), `char.pl` (перс+экипировка), `chr.pl`, `map.pl` (карта/локации), `top.pl`, `panel.pl`, `button.pl`, `npc.pl`, `faq.pl` (exp/exppets), `locator.pl`, `zayavka.pl` (заявки на бой), `questbook.pl` (квесты), `bank.pl`, `stats.pl`, `settings.pl` + 9 подстраниц (anketa/security/options/obraz/mail/attaches/panel/pmenu/user_channels), `tick.pl`, `common_ajax.pl`, `enter.pl`, `carnage.pl`, `ch.pl`, `location.pl`, `online_list`.
+Базовые экраны (GET) + клики по всем интерактивным элементам (POST/actions):
+`main.pl`(16 клик.), `char.pl`(15), `map.pl`(31), `zayavka.pl`(9), `questbook.pl`(10), `bank.pl`(11), `stats.pl`(7), `settings.pl`(12), `npc.pl`(31), `locator.pl`(7) + settings-подстраницы: `anketa`(7), `security`(12), `options`(18), `obraz`(12), `mail`(51), `panel`(12), `pmenu`(41), `user_channels`(12) + `chat`(25) + `reg.pl` (мастер создания) + `tick.pl` (long-poll).
+
+**Write-side (POST) захвачен:** `char.pl`, `chr.pl`, `enter.pl`, `/chb/` (чат, 17 POST). Формы в DOM дают структуру всех mutate-запросов (cmd/nd/kit для char, password/cmd/bank для bank, anketa.* для settings, cmd/nd/r для zayavka).
 
 ## OpenAPI (Фаза 2)
 

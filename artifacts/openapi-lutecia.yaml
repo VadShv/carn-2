@@ -171,6 +171,12 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
   /faq.pl:
     get:
       summary: GET faq.pl
@@ -204,6 +210,22 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: nd
+        in: query
+        required: false
+        schema:
+          type: number
+      - name: item
+        in: query
+        required: false
+        schema:
+          type: number
     post:
       summary: POST char.pl
       responses:
@@ -233,6 +255,12 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
   /questbook.pl:
     get:
       summary: GET questbook.pl
@@ -240,6 +268,12 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
   /bank.pl:
     get:
       summary: GET bank.pl
@@ -247,6 +281,12 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
   /stats.pl:
     get:
       summary: GET stats.pl
@@ -254,6 +294,12 @@ paths:
         '200':
           description: OK
           content: {}
+      parameters:
+      - name: cmd
+        in: query
+        required: false
+        schema:
+          type: string
   /settings.pl:
     get:
       summary: GET settings.pl
@@ -366,3 +412,6 @@ x-path-templates:
 - ignore:/j/transfer.js
 - ignore:/j/user_v2.js
 - ignore:/j/win.js
+- ignore:/c/reg.css
+- ignore:/j/reg_wizard.js
+- ignore:/reg.pl

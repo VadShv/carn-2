@@ -167,6 +167,22 @@ td, th { padding: 2px 5px; text-align: left; vertical-align: top; }
 .topbar .spacer { flex: 1; }
 .topbar .conn { font-size: 11px; margin-right: 10px; }
 
+/* Equipment slots — full Carnage layout */
+.char-view-full {
+  display: grid;
+  grid-template-columns: 60px 130px 60px;
+  gap: 3px;
+  justify-content: center;
+}
+.equip-col { display: flex; flex-direction: column; gap: 3px; }
+.equip-center { align-items: center; }
+.equip-bottom { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.equip-row { display: flex; gap: 3px; }
+.slot.locked { opacity: 0.3; cursor: not-allowed; border-style: dashed; }
+
+/* PW bar (выносливость) — green/olive, not blue */
+.bar-pw > span { background: linear-gradient(180deg, #6b8e23, #4a6b1a); }
+
 /* Equipment slots around avatar */
 .char-view {
   display: grid;

@@ -9,9 +9,18 @@ export type EquipSlot =
   | "belt"
   | "ring1"
   | "ring2"
+  | "ring3"
   | "boots"
   | "amulet"
-  | "cloak";
+  | "cloak"
+  | "gloves"
+  | "earring"
+  | "bracelet"
+  | "pants"
+  | "shoulder"
+  | "stone"
+  | "rune"
+  | "totem";
 
 export type HitZone = 1 | 2 | 3 | 4;
 export const ZONE_NAME: Record<HitZone, "head" | "body" | "waist" | "legs"> = {

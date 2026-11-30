@@ -49,7 +49,7 @@ export function CharacterSheet({
             </td>
           </tr>
           <tr>
-            <td className="label">MP</td>
+            <td className="label">PW</td>
             <td className="val">
               {character.mpNow}/{d.mpAll}
             </td>
@@ -106,7 +106,7 @@ export function CharacterSheet({
         <span className="muted">HP</span> <Bar now={character.hpNow} all={d.hpAll} cls="hp" />
       </div>
       <div style={{ marginTop: 3 }}>
-        <span className="muted">MP</span> <Bar now={character.mpNow} all={d.mpAll} cls="mp" />
+        <span className="muted">PW</span> <Bar now={character.mpNow} all={d.mpAll} cls="pw" />
       </div>
       <div style={{ marginTop: 3 }}>
         <span className="muted">XP</span>{" "}

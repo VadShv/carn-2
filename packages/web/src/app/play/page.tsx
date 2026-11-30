@@ -124,7 +124,7 @@ export default function PlayPage() {
                 </td>
               </tr>
               <tr>
-                <td className="label">MP</td>
+                <td className="label">PW</td>
                 <td className="val">
                   {c.mpNow}/{d.mpAll}
                 </td>

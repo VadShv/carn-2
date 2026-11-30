@@ -34,7 +34,7 @@ import {
   submitAction,
   unequipItem,
 } from "@carnage/shared";
-import * as db from "./db.js";
+import * as db from "./db-factory.js";
 
 export interface Session {
   ws: WebSocket;

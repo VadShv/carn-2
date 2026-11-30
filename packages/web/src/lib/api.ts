@@ -271,3 +271,47 @@ export interface CraftResponse { recipes: CraftRecipeView[]; }
 export async function getCraft(): Promise<CraftResponse> {
   return get("/craft");
 }
+
+// === Abilities ===
+export interface AbilityView { id: string; name: string; cls: string; levelReq: number; manaCost: number; kind: string; description: string; }
+export async function getAbilities(): Promise<{ abilities: AbilityView[] }> {
+  return get("/abilities");
+}
+
+// === Enchant / Repair ===
+export async function enchantItem(uid: string): Promise<unknown> {
+  return post("/item/enchant", { uid });
+}
+export async function repairItem(uid: string): Promise<unknown> {
+  return post("/item/repair", { uid });
+}
+
+// === Pets ===
+export interface PetView { id: string; name: string; type: string; level: number; fed: boolean; }
+export async function getPets(): Promise<{ pets: PetView[] }> {
+  return get("/pets");
+}
+export async function feedPet(id: string): Promise<{ pets: PetView[] }> {
+  return post("/pets/feed", { id });
+}
+
+// === Clan ===
+export interface ClanView { id: string; name: string; leader: string; members: string[]; }
+export async function getClan(): Promise<{ clan: ClanView | null }> {
+  return get("/clan");
+}
+export async function createClan(name: string): Promise<{ clan: ClanView }> {
+  return post("/clan/create", { name });
+}
+
+// === Market ===
+export interface MarketListing { id: string; sellerName: string; defId: string; price: number; at: number; }
+export async function getMarket(): Promise<{ listings: MarketListing[] }> {
+  return get("/market");
+}
+export async function sellOnMarket(uid: string, price: number): Promise<unknown> {
+  return post("/market/sell", { uid, price });
+}
+export async function buyOnMarket(id: string): Promise<unknown> {
+  return post("/market/buy", { id });
+}

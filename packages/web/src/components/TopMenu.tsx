@@ -9,6 +9,9 @@ export type TabId =
   | "questbook"
   | "rankings"
   | "mail"
+  | "market"
+  | "clan"
+  | "pets"
   | "bank"
   | "stats"
   | "exp-table"
@@ -23,6 +26,9 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "questbook", label: "Задания" },
   { id: "rankings", label: "Топ" },
   { id: "mail", label: "Почта" },
+  { id: "market", label: "Рынок" },
+  { id: "clan", label: "Клан" },
+  { id: "pets", label: "Питомцы" },
   { id: "bank", label: "Банк" },
   { id: "stats", label: "Навыки" },
   { id: "exp-table", label: "Опыт" },

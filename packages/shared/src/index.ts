@@ -6,3 +6,4 @@ export * from "./combat.js";
 export * from "./world.js";
 export * from "./resources.js";
 export * from "./protocol.js";
+export * from "./abilities.js";

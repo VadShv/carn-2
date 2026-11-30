@@ -23,6 +23,10 @@ import { ZayavkaView } from "@/components/ZayavkaView";
 import { CraftView } from "@/components/CraftView";
 import { NpcDialog } from "@/components/NpcDialog";
 import { ProfileView } from "@/components/ProfileView";
+import { AbilitiesView } from "@/components/AbilitiesView";
+import { PetsView } from "@/components/PetsView";
+import { ClanView } from "@/components/ClanView";
+import { MarketView } from "@/components/MarketView";
 
 export default function PlayPage() {
   const router = useRouter();
@@ -134,7 +138,10 @@ export default function PlayPage() {
         ) : tab === "settings" ? (
           <SettingsView />
         ) : tab === "stats" ? (
-          <CharacterSheet character={c} inventory={state.inventory} />
+          <>
+            <CharacterSheet character={c} inventory={state.inventory} />
+            <AbilitiesView classId={c.class} level={c.level} />
+          </>
         ) : tab === "zayavka" ? (
           <ZayavkaView character={c} online={state.online} send={send} />
         ) : tab === "questbook" ? (
@@ -143,6 +150,12 @@ export default function PlayPage() {
           <RankingsView onProfile={setProfileId} />
         ) : tab === "mail" ? (
           <MailView />
+        ) : tab === "market" ? (
+          <MarketView inventory={state.inventory} character={c} />
+        ) : tab === "clan" ? (
+          <ClanView />
+        ) : tab === "pets" ? (
+          <PetsView />
         ) : tab === "exp-table" ? (
           <ExpTableView />
         ) : null}

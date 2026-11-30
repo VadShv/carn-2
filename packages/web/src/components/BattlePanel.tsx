@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { BattleView, ClientMessage, CombatLogEntry, HitZone } from "@carnage/shared";
 import { ZONE_LABEL } from "@carnage/shared";
+import { BodyZones } from "./BodyZones";
 
 const ZONES: HitZone[] = [1, 2, 3, 4];
 
@@ -83,35 +84,21 @@ export function BattlePanel({
 
       {!battle.finished && (
         <>
-          <div style={{ marginTop: 8 }}>
-            <div className="muted">Зона удара:</div>
-            <div className="row">
-              {ZONES.map((z) => (
-                <button
-                  key={z}
-                  className={`zone-btn ${attackZone === z ? "active" : ""}`}
-                  disabled={acted}
-                  onClick={() => setAttackZone(z)}
-                >
-                  {ZONE_LABEL[z]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div style={{ marginTop: 6 }}>
-            <div className="muted">Блок (до 2 зон):</div>
-            <div className="row">
-              {ZONES.map((z) => (
-                <button
-                  key={z}
-                  className={`zone-btn ${blockZones.includes(z) ? "active" : ""}`}
-                  disabled={acted}
-                  onClick={() => toggleBlock(z)}
-                >
-                  {ZONE_LABEL[z]}
-                </button>
-              ))}
-            </div>
+          <div className="row wrap" style={{ marginTop: 8, gap: 12 }}>
+            <BodyZones
+              selected={[attackZone]}
+              multi={false}
+              disabled={acted}
+              onSelect={(z) => setAttackZone(z)}
+              label="Зона удара"
+            />
+            <BodyZones
+              selected={blockZones}
+              multi={true}
+              disabled={acted}
+              onSelect={toggleBlock}
+              label="Блок"
+            />
           </div>
           <div style={{ marginTop: 8 }} className="row">
             {acted ? (

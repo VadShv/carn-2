@@ -2,7 +2,7 @@ import http from "node:http";
 import { WebSocketServer, WebSocket } from "ws";
 import type { ClientMessage, ServerMessage } from "@carnage/shared";
 import { verifyToken } from "./auth.js";
-import * as db from "./db.js";
+import * as db from "./db-factory.js";
 import { GameWorld, type Session } from "./world.js";
 
 export function attachWs(server: http.Server, world: GameWorld) {

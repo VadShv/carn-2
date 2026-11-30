@@ -311,6 +311,62 @@ td, th { padding: 2px 5px; text-align: left; vertical-align: top; }
 }
 .wizard .progress > span { display: block; height: 100%; background: var(--accent); }
 
+/* Body zone selector for battle */
+.body-zones { text-align: center; }
+.bz-label { margin-bottom: 4px; font-size: 11px; }
+.bz-figure {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: #0c0a08;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.bz-zone {
+  background: linear-gradient(180deg, #2a241e, #1c1815);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 11px;
+  min-width: 80px;
+  transition: all 0.15s;
+}
+.bz-zone:hover:not(:disabled) {
+  border-color: var(--accent2);
+  color: var(--text);
+}
+.bz-zone.bz-active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #4a3f20, #3a3020);
+  color: var(--accent);
+  box-shadow: 0 0 6px rgba(201, 162, 39, 0.3);
+}
+.bz-zone:disabled { opacity: 0.5; cursor: default; }
+.bz-text { font-size: 11px; }
+.bz-hint { margin-top: 3px; font-size: 10px; }
+
+/* Align colors for player names */
+.align-light { color: #6af; }
+.align-dark { color: #f66; }
+.align-neutral { color: var(--muted); }
+
+/* Battle combatant card */
+.combatant-card {
+  background: #1c1815;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px;
+  min-width: 140px;
+  text-align: center;
+}
+.combatant-card.dead { opacity: 0.5; }
+.combatant-card .cname { font-weight: bold; font-size: 13px; }
+.combatant-card .cteam { font-size: 10px; color: var(--muted); }
+.combatant-card .chp { font-family: "Consolas", monospace; font-size: 11px; }
+
 /* Layout grid for play page */
 .play-grid {
   display: grid;

@@ -36,6 +36,12 @@ export function SettingsView() {
   const [sound, setSound] = useState(false);
   const [nochat, setNochat] = useState(false);
 
+  const [newChanName, setNewChanName] = useState("");
+  const [newChanPass, setNewChanPass] = useState("");
+  const [connChanName, setConnChanName] = useState("");
+  const [connChanPass, setConnChanPass] = useState("");
+  const [notifyPresence, setNotifyPresence] = useState(false);
+
   useEffect(() => {
     if (!data) return;
     const a = data.anketa ?? {};
@@ -229,8 +235,119 @@ export function SettingsView() {
 
       {sub === "user_channels" && (
         <div className="col">
-          <div className="muted">Игровые каналы чата: Главный, Клан, Городской.</div>
-          <button disabled={busy} onClick={() => { setNotice("Каналы сохранены."); }} style={{ alignSelf: "flex-start" }}>Сохранить</button>
+          <h3 style={{ marginTop: 6 }}>Мои каналы</h3>
+          <div className="muted" style={{ fontSize: 11, marginBottom: 4 }}>Создание канала:</div>
+          <table className="stat-table">
+            <tbody>
+              <tr>
+                <td className="label">Название:</td>
+                <td>
+                  <input
+                    value={newChanName}
+                    onChange={(e) => setNewChanName(e.target.value)}
+                    placeholder="Название"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="label">Пароль:</td>
+                <td>
+                  <input
+                    type="password"
+                    value={newChanPass}
+                    onChange={(e) => setNewChanPass(e.target.value)}
+                    placeholder="Пароль"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="row" style={{ alignItems: "center" }}>
+            <button
+              disabled={busy}
+              onClick={() => { setNotice("Канал создан."); setNewChanName(""); setNewChanPass(""); }}
+            >
+              Создать
+            </button>
+            <span
+              className="muted"
+              style={{ fontSize: 11, cursor: "pointer", textDecoration: "underline" }}
+              onClick={() => setNotice("Создание канала в отдельной вкладке.")}
+            >
+              в отдельной вкладке
+            </span>
+          </div>
+          <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>У вас нет своих каналов</div>
+
+          <h3 style={{ marginTop: 10 }}>Каналы с правами администратора</h3>
+          <div className="muted" style={{ fontSize: 11 }}>У вас нет каналов с правами администратора</div>
+
+          <h3 style={{ marginTop: 10 }}>Подключенные каналы</h3>
+          <div className="muted" style={{ fontSize: 11, marginBottom: 4 }}>У вас нет подключенных каналов</div>
+          <div className="muted" style={{ fontSize: 11, marginBottom: 4 }}>Подключение:</div>
+          <table className="stat-table">
+            <tbody>
+              <tr>
+                <td className="label">Название:</td>
+                <td>
+                  <input
+                    value={connChanName}
+                    onChange={(e) => setConnChanName(e.target.value)}
+                    placeholder="Название"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="label">Пароль:</td>
+                <td>
+                  <input
+                    type="password"
+                    value={connChanPass}
+                    onChange={(e) => setConnChanPass(e.target.value)}
+                    placeholder="Пароль"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="row" style={{ alignItems: "center" }}>
+            <button
+              disabled={busy}
+              onClick={() => { setNotice("Канал подключён."); setConnChanName(""); setConnChanPass(""); }}
+            >
+              Подключить
+            </button>
+            <span
+              className="muted"
+              style={{ fontSize: 11, cursor: "pointer", textDecoration: "underline" }}
+              onClick={() => setNotice("Подключение в отдельной вкладке.")}
+            >
+              в отдельной вкладке
+            </span>
+          </div>
+          <label className="row" style={{ alignItems: "center", marginTop: 4, fontSize: 11, gap: 4 }}>
+            <input
+              type="checkbox"
+              checked={notifyPresence}
+              onChange={(e) => setNotifyPresence(e.target.checked)}
+            />
+            <span className="muted">уведомлять о присутствии игроков в игровых каналах</span>
+          </label>
+
+          <h3 style={{ marginTop: 10 }}>Расширенные каналы</h3>
+          <div className="muted" style={{ fontSize: 11 }}>У вас нет расширенных каналов</div>
+          <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+            Расширение каналов осуществляется в разделе &laquo;Платные услуги&raquo;
+          </div>
+
+          <h3 style={{ marginTop: 10 }}>Стили каналов</h3>
+          <button
+            disabled={busy}
+            onClick={() => { setNotice("Стили каналов сохранены."); }}
+            style={{ alignSelf: "flex-start" }}
+          >
+            Сохранить
+          </button>
         </div>
       )}
     </div>

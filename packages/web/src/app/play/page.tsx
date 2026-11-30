@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ClientMessage } from "@carnage/shared";
+import { deriveStats } from "@carnage/shared";
 import { clearToken, getToken } from "@/lib/api";
 import { useGame } from "@/lib/useGame";
 import { CharacterSheet } from "@/components/CharacterSheet";
@@ -67,6 +68,7 @@ export default function PlayPage() {
 
   const c = state.character;
   const inShop = state.location === "shop";
+  const d = deriveStats(c.base, c.level, state.inventory);
 
   function logout() {
     clearToken();
@@ -109,8 +111,30 @@ export default function PlayPage() {
         </div>
       )}
 
-      {/* Left: character view with equipment slots */}
+      {/* Left: quick access panel + character view with equipment slots */}
       <div className="area-left col">
+        <div className="panel">
+          <h3>Панель быстрого доступа</h3>
+          <table className="stat-table">
+            <tbody>
+              <tr>
+                <td className="label">HP</td>
+                <td className="val">
+                  {c.hpNow}/{d.hpAll}
+                </td>
+              </tr>
+              <tr>
+                <td className="label">MP</td>
+                <td className="val">
+                  {c.mpNow}/{d.mpAll}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div style={{ marginTop: 4, fontSize: 11 }}>
+            <a className="muted" style={{ cursor: "pointer" }}>настроить</a>
+          </div>
+        </div>
         <EquipSlots character={c} inventory={state.inventory} send={send} />
       </div>
 
@@ -127,6 +151,7 @@ export default function PlayPage() {
               character={c}
               inventory={state.inventory}
               send={send}
+              onOpenTab={setTab}
             />
             <NpcDialog send={send} />
           </>
@@ -142,10 +167,26 @@ export default function PlayPage() {
           <SettingsView />
         ) : tab === "stats" ? (
           <StatsView character={c} inventory={state.inventory} />
+        ) : tab === "info" ? (
+          <div className="col">
+            <div className="panel">
+              <h3>Информация</h3>
+              <div className="row wrap" style={{ gap: 6 }}>
+                <button onClick={() => setTab("rankings")}>Топ</button>
+                <button onClick={() => setTab("mail")}>Почта</button>
+                <button onClick={() => setTab("market")}>Рынок</button>
+                <button onClick={() => setTab("clan")}>Клан</button>
+                <button onClick={() => setTab("pets")}>Питомцы</button>
+              </div>
+            </div>
+            <CharacterSheet character={c} inventory={state.inventory} />
+          </div>
+        ) : tab === "char" ? (
+          <CharacterSheet character={c} inventory={state.inventory} />
         ) : tab === "zayavka" ? (
           <ZayavkaView character={c} online={state.online} send={send} />
         ) : tab === "questbook" ? (
-          <QuestbookView />
+          <QuestbookView character={c} inventory={state.inventory} />
         ) : tab === "rankings" ? (
           <RankingsView onProfile={setProfileId} />
         ) : tab === "mail" ? (
@@ -158,6 +199,8 @@ export default function PlayPage() {
           <PetsView />
         ) : tab === "exp-table" ? (
           <ExpTableView />
+        ) : tab === "exp-table-animals" ? (
+          <ExpTableView title="Таблица опыта животных" />
         ) : tab === "locator" ? (
           <LocatorView />
         ) : tab === "map" ? (
@@ -184,6 +227,7 @@ export default function PlayPage() {
           send={send}
           whisperTo={whisperTo}
           onWhisperDone={() => setWhisperTo(null)}
+          locationId={state.location}
         />
       </div>
 

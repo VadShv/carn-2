@@ -2,13 +2,13 @@
 import { getExpTable } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 
-export function ExpTableView() {
+export function ExpTableView({ title = "Таблица опыта" }: { title?: string }) {
   const { data, loading, error } = useApi(() => getExpTable());
   const rows = data?.table ?? [];
 
   return (
     <div className="panel">
-      <h3>Таблица опыта</h3>
+      <h3>{title}</h3>
       {loading && <div className="muted">Загрузка…</div>}
       {error && <div className="bad">Ошибка: {error}</div>}
       {!loading && !error && (

@@ -1,11 +1,7 @@
 "use client";
 import type { Character, ClientMessage, InventoryItem, PlayerView } from "@carnage/shared";
-import { CRAFT_RECIPES, ITEM_DEFS, LOCATIONS, canCraft, itemDef, location } from "@carnage/shared";
-
-const SHOP_ITEMS = [
-  "knife", "sword", "axe", "staff", "cap", "helm", "leather", "plate",
-  "shield_w", "boots_l", "belt_l", "ring_str", "amulet_hp", "hp_pot", "mp_pot",
-];
+import { LOCATIONS, deriveStats, location } from "@carnage/shared";
+import type { TabId } from "./TopMenu";
 
 export function LocationView({
   locationId,
@@ -14,6 +10,7 @@ export function LocationView({
   character,
   inventory,
   send,
+  onOpenTab,
 }: {
   locationId: string;
   online: PlayerView[];
@@ -21,22 +18,30 @@ export function LocationView({
   character: Character;
   inventory: InventoryItem[];
   send: (m: ClientMessage) => void;
+  onOpenTab?: (t: TabId) => void;
 }) {
   const loc = location(locationId);
   if (!loc) return <div className="panel">Неизвестная локация</div>;
   const now = Date.now();
-  const gatherCd = loc.gather ? cooldowns.find((c) => c.node === loc.gather!.node) : null;
+  const gatherCd = loc.gather ? cooldowns.find((cd) => cd.node === loc.gather!.node) : null;
   const gatherRemain = gatherCd ? Math.max(0, gatherCd.until - now) : 0;
   const canFight = loc.type === "hall" || loc.type === "square";
+  const d = deriveStats(character.base, character.level, inventory);
 
   return (
     <div className="panel">
-      <h3>{loc.name}</h3>
-      <div className="muted" style={{ marginBottom: 4, fontSize: 11 }}>
-        Тип: {loc.type}
+      <h3>Главная</h3>
+      <div style={{ marginBottom: 6 }}>
+        <span className="accent">{character.name}</span>{" "}
+        [<span className="val">{character.level}</span>]
+      </div>
+      <div className="muted" style={{ marginBottom: 6, fontSize: 12 }}>
+        HP {character.hpNow}/{d.hpAll} &nbsp; MP {character.mpNow}/{d.mpAll}
       </div>
 
-      <div className="muted" style={{ marginBottom: 4 }}>Переходы:</div>
+      <div className="muted" style={{ marginBottom: 2 }}>{loc.name}</div>
+
+      <div className="muted" style={{ marginTop: 6, marginBottom: 2 }}>Перейти:</div>
       <div className="row wrap">
         {loc.exits.map((to) => (
           <button key={to} onClick={() => send({ t: "move", to })}>
@@ -63,60 +68,15 @@ export function LocationView({
         </div>
       )}
 
-      {loc.type === "shop" && (
-        <>
-          <h3 style={{ marginTop: 10 }}>Магазин</h3>
-          <table className="stat-table">
-            <tbody>
-              {SHOP_ITEMS.map((id) => {
-                const def = ITEM_DEFS[id];
-                if (!def) return null;
-                return (
-                  <tr key={id}>
-                    <td className="val">{def.name}</td>
-                    <td className="muted">{def.price} з.</td>
-                    <td style={{ width: 60 }}>
-                      <button
-                        disabled={character.gold < (def.price ?? 0)}
-                        onClick={() => send({ t: "buy", defId: id })}
-                      >
-                        купить
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </>
+      {onOpenTab && (
+        <div className="row wrap" style={{ marginTop: 8 }}>
+          {loc.type === "shop" && (
+            <button onClick={() => onOpenTab("shop")}>Магазин</button>
+          )}
+          <button onClick={() => onOpenTab("craft")}>Крафт</button>
+          <button onClick={() => onOpenTab("map")}>Карта</button>
+        </div>
       )}
-
-      <h3 style={{ marginTop: 10 }}>Крафт</h3>
-      <table className="stat-table">
-        <tbody>
-          {CRAFT_RECIPES.map((r) => {
-            const ok = canCraft(inventory, r);
-            return (
-              <tr key={r.id}>
-                <td className="val">{r.label}</td>
-                <td className="muted">
-                  {r.inputs
-                    .map((i) => `${itemDef(i.defId)?.name ?? i.defId}×${i.qty}`)
-                    .join(", ")}
-                </td>
-                <td style={{ width: 60 }}>
-                  <button
-                    disabled={!ok}
-                    onClick={() => send({ t: "craft", recipeId: r.id })}
-                  >
-                    крафт
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
 
       <h3 style={{ marginTop: 10 }}>Кто здесь ({online.length})</h3>
       <table className="stat-table">

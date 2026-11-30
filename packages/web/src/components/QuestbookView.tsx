@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { ITEM_DEFS } from "@carnage/shared";
+import type { Character, InventoryItem } from "@carnage/shared";
 import {
   acceptQuest,
   completeQuest,
@@ -21,7 +23,13 @@ const DEFAULT_CATEGORIES: { id: QuestCategory; label: string }[] = [
   { id: "archive", label: "Архивные" },
 ];
 
-export function QuestbookView() {
+export function QuestbookView({
+  character,
+  inventory,
+}: {
+  character: Character;
+  inventory: InventoryItem[];
+}) {
   const { data, loading, error, reload } = useApi(() => getQuests());
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -31,6 +39,15 @@ export function QuestbookView() {
   const categories = data?.categories ?? DEFAULT_CATEGORIES;
   const daily = data?.dailyQuestCount ?? { done: 0, total: 40 };
   const visible = quests.filter((q) => q.category === cat);
+
+  const totalMass = inventory.reduce(
+    (sum, it) => sum + it.qty * (ITEM_DEFS[it.defId]?.mass ?? 1),
+    0,
+  );
+  const massCap = 24;
+  const florins = character.gold;
+  const sistersii = 0;
+  const finOps = 50;
 
   async function act(q: Quest, kind: "accept" | "complete") {
     setBusyId(q.id);
@@ -143,6 +160,16 @@ export function QuestbookView() {
           </tbody>
         </table>
       )}
+
+      <div style={{ marginTop: 8, fontSize: 11 }} className="muted">
+        Масса всех вещей: {totalMass}/{massCap}
+        <br />
+        Флорины: {florins.toFixed(2)}
+        <br />
+        Сестерции: {sistersii.toFixed(2)}
+        <br />
+        Финансовые операции: {finOps}
+      </div>
     </div>
   );
 }

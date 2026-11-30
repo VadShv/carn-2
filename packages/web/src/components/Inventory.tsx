@@ -2,13 +2,6 @@
 import type { ClientMessage, InventoryItem, ItemDef, StatBonuses } from "@carnage/shared";
 import { EQUIP_SLOTS, ITEM_DEFS, SLOT_LABEL, itemDef } from "@carnage/shared";
 
-const ARMOR_ZONE_LABEL: Record<"head" | "body" | "waist" | "legs", string> = {
-  head: "голова",
-  body: "корпус",
-  waist: "пояс",
-  legs: "ноги",
-};
-
 const BONUS_LABEL: Record<keyof StatBonuses, string> = {
   sila: "Сила",
   lovkost: "Ловкость",
@@ -26,41 +19,6 @@ const BONUS_LABEL: Record<keyof StatBonuses, string> = {
 
 const PERCENT_BONUSES = new Set<keyof StatBonuses>(["crit", "uvorot", "parir", "antiCrit", "antiUvorot", "antiParir"]);
 
-function formatRequirements(def: ItemDef): string | null {
-  const parts: string[] = [];
-  if (def.lvl) parts.push(`Уровень: ${def.lvl}`);
-  if (def.req) {
-    if (def.req.sila) parts.push(`Сила: ${def.req.sila}`);
-    if (def.req.lovkost) parts.push(`Ловкость: ${def.req.lovkost}`);
-    if (def.req.intua) parts.push(`Инстинкт: ${def.req.intua}`);
-    if (def.req.vinosl) parts.push(`Жизнеспособность: ${def.req.vinosl}`);
-  }
-  return parts.length ? parts.join(" ") : null;
-}
-
-function formatProperties(def: ItemDef): string | null {
-  const parts: string[] = [];
-  if (def.dmg) parts.push(`Урон: ${def.dmg.min}-${def.dmg.max}`);
-  if (def.armor) {
-    const armorParts: string[] = [];
-    for (const zone of ["head", "body", "waist", "legs"] as const) {
-      const v = def.armor[zone];
-      if (v) armorParts.push(`${ARMOR_ZONE_LABEL[zone]}: ${v}`);
-    }
-    if (armorParts.length) parts.push(`Броня: ${armorParts.join(", ")}`);
-  }
-  if (def.bonuses) {
-    for (const key of Object.keys(def.bonuses) as (keyof StatBonuses)[]) {
-      const v = def.bonuses[key];
-      if (v === undefined || v === 0) continue;
-      const label = BONUS_LABEL[key];
-      if (PERCENT_BONUSES.has(key)) parts.push(`${label}: +${Math.round(v * 100)}%`);
-      else parts.push(`${label}: +${v}`);
-    }
-  }
-  return parts.length ? parts.join(", ") : null;
-}
-
 function ItemDetailCard({
   def,
   item,
@@ -70,36 +28,70 @@ function ItemDetailCard({
   item: InventoryItem;
   actions: React.ReactNode;
 }) {
-  const req = formatRequirements(def);
-  const props = formatProperties(def);
   const curDur = item.durability ?? def.durability ?? 100;
   const maxDur = def.durability ?? 100;
+
+  const reqLines: string[] = [];
+  if (def.req) {
+    if (def.req.sila) reqLines.push(`Сила: ${def.req.sila}`);
+    if (def.req.lovkost) reqLines.push(`Ловкость: ${def.req.lovkost}`);
+    if (def.req.intua) reqLines.push(`Инстинкт: ${def.req.intua}`);
+    if (def.req.vinosl) reqLines.push(`Жизнеспособность: ${def.req.vinosl}`);
+  }
+
+  const propLines: string[] = [];
+  if (def.dmg) {
+    propLines.push(`Минимальный урон: +${def.dmg.min}`);
+    propLines.push(`Максимальный урон: +${def.dmg.max}`);
+  }
+  if (def.armor) {
+    if (def.armor.head) propLines.push(`Броня головы: ${def.armor.head}`);
+    if (def.armor.body) propLines.push(`Броня корпуса: ${def.armor.body}`);
+    if (def.armor.waist) propLines.push(`Броня пояса: ${def.armor.waist}`);
+    if (def.armor.legs) propLines.push(`Броня ног: ${def.armor.legs}`);
+  }
+  if (def.bonuses) {
+    for (const key of Object.keys(def.bonuses) as (keyof StatBonuses)[]) {
+      const v = def.bonuses[key];
+      if (v === undefined || v === 0) continue;
+      const label = BONUS_LABEL[key];
+      if (PERCENT_BONUSES.has(key)) propLines.push(`${label}: +${Math.round(v * 100)}%`);
+      else propLines.push(`${label}: +${v}`);
+    }
+  }
+
   return (
     <div
       className="panel"
       style={{ padding: 6, marginBottom: 6, background: "var(--panel2)" }}
     >
-      <div className="row" style={{ alignItems: "baseline", flexWrap: "wrap" }}>
-        <b style={{ flex: 1 }}>
-          {def.name}
-          {item.qty > 1 ? ` ×${item.qty}` : ""}
-          {item.enchant > 0 && <span className="accent"> +{item.enchant}</span>}
-        </b>
-        <span className="muted" style={{ fontSize: 11 }}>(Масса: {def.mass ?? 1})</span>
+      <div style={{ fontWeight: "bold" }}>
+        {def.name}
+        {item.qty > 1 ? ` ×${item.qty}` : ""}
+        {item.enchant > 0 && <span className="accent"> +{item.enchant}</span>}
       </div>
-      <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
-        {def.price !== undefined && <span>Цена: {def.price} фл. </span>}
-        {def.slot && <span>Долговечность: {curDur}/{maxDur}</span>}
-      </div>
-      {req && (
-        <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
-          Требования: {req}
-        </div>
+      <div className="muted" style={{ fontSize: 11 }}>(Масса: {def.mass ?? 1})</div>
+      {def.price !== undefined && (
+        <div className="muted" style={{ fontSize: 11 }}>Цена: {def.price} фл.</div>
       )}
-      {props && (
-        <div className="accent" style={{ fontSize: 11, marginTop: 2 }}>
-          Свойства: {props}
-        </div>
+      {def.slot && (
+        <div className="muted" style={{ fontSize: 11 }}>Долговечность: {curDur}/{maxDur}</div>
+      )}
+      {reqLines.length > 0 && (
+        <>
+          <div className="muted" style={{ fontSize: 11 }}>Требования:</div>
+          {reqLines.map((l, i) => (
+            <div key={i} className="muted" style={{ fontSize: 11, paddingLeft: 8 }}>{l}</div>
+          ))}
+        </>
+      )}
+      {propLines.length > 0 && (
+        <>
+          <div className="accent" style={{ fontSize: 11 }}>Свойства:</div>
+          {propLines.map((l, i) => (
+            <div key={i} className="accent" style={{ fontSize: 11, paddingLeft: 8 }}>{l}</div>
+          ))}
+        </>
       )}
       <div className="row" style={{ marginTop: 4, gap: 4 }}>
         {actions}

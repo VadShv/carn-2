@@ -48,18 +48,28 @@ export function BankView({
 
   return (
     <div className="panel">
-      <h3>Банк</h3>
+      <h3>Вход в банк</h3>
       {loading && <div className="muted">Загрузка…</div>}
       {error && <div className="bad">Ошибка: {error}</div>}
+
+      <div className="muted" style={{ marginBottom: 6 }}>Ваши счета</div>
       <table className="stat-table">
         <tbody>
           <tr>
-            <td className="label">Золото на руках</td>
-            <td className="val accent">{goldOnHand}</td>
+            <td className="label">Номер счёта</td>
+            <td className="val">#{character.id.slice(0, 8)}</td>
+          </tr>
+          <tr>
+            <td className="label">Флорины на руках</td>
+            <td className="val accent">{goldOnHand} фл.</td>
           </tr>
           <tr>
             <td className="label">Вклад в банке</td>
-            <td className="val">{bankBal}</td>
+            <td className="val">{bankBal} фл.</td>
+          </tr>
+          <tr>
+            <td className="label">Сестерции (premium)</td>
+            <td className="val muted">0</td>
           </tr>
         </tbody>
       </table>
@@ -95,7 +105,10 @@ export function BankView({
       {notice && <div className="muted" style={{ marginTop: 6 }}>{notice}</div>}
 
       <div className="muted" style={{ marginTop: 8, fontSize: 11 }}>
-        Перевод в чате: <button onClick={() => send({ t: "chat", text: "[bank]" })}>сообщить</button>
+        *стоимость операции — 0 фл.
+      </div>
+      <div className="muted" style={{ marginTop: 6, fontSize: 11, color: "var(--accent2)" }}>
+        Внимание! Акция! При покупке сестерциев на сумму от 5 — в подарок +200%!
       </div>
     </div>
   );

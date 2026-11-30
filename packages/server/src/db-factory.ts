@@ -28,3 +28,4 @@ export const getTopCharacters = impl.getTopCharacters;
 export const getCharacterByName = impl.getCharacterByName;
 export const getQuests = impl.getQuests;
 export const acceptQuest = impl.acceptQuest;
+export const completeQuest = impl.completeQuest;

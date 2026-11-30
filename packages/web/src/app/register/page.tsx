@@ -88,8 +88,12 @@ export default function RegisterPage() {
         {step === 0 && (
           <>
             <div className="step-title">Кто ты?</div>
-            <div className="muted" style={{ marginBottom: 10, fontSize: 11 }}>
-              Выберите пол вашего персонажа
+            <div className="muted" style={{ marginBottom: 10, fontSize: 11, lineHeight: 1.6 }}>
+              Откуда ты пришел? Из каких вселенных, каких миров твоя душа
+              прилетела на свет мира Карнажа? Ты доблестный воин, сражающийся
+              за свою судьбу, или слабая песчинка, которую уносит течением
+              стремительная река реальности? Время пришло — поверь в свои
+              безграничные силы и выбери свой путь.
             </div>
             <div className="choice-grid">
               {(["M", "F"] as Sex[]).map((s) => (

@@ -5,6 +5,7 @@ import type { ClientMessage } from "@carnage/shared";
 import { clearToken, getToken } from "@/lib/api";
 import { useGame } from "@/lib/useGame";
 import { CharacterSheet } from "@/components/CharacterSheet";
+import { StatsView } from "@/components/StatsView";
 import { Inventory } from "@/components/Inventory";
 import { LocationView } from "@/components/LocationView";
 import { BattlePanel } from "@/components/BattlePanel";
@@ -23,16 +24,18 @@ import { ZayavkaView } from "@/components/ZayavkaView";
 import { CraftView } from "@/components/CraftView";
 import { NpcDialog } from "@/components/NpcDialog";
 import { ProfileView } from "@/components/ProfileView";
-import { AbilitiesView } from "@/components/AbilitiesView";
 import { PetsView } from "@/components/PetsView";
 import { ClanView } from "@/components/ClanView";
 import { MarketView } from "@/components/MarketView";
+import { LocatorView } from "@/components/LocatorView";
+import { MapView } from "@/components/MapView";
 
 export default function PlayPage() {
   const router = useRouter();
   const { state, send, clearNotice } = useGame();
   const [tab, setTab] = useState<TabId>("location");
   const [profileId, setProfileId] = useState<string | null>(null);
+  const [whisperTo, setWhisperTo] = useState<string | null>(null);
 
   useEffect(() => {
     if (!getToken()) router.replace("/");
@@ -138,10 +141,7 @@ export default function PlayPage() {
         ) : tab === "settings" ? (
           <SettingsView />
         ) : tab === "stats" ? (
-          <>
-            <CharacterSheet character={c} inventory={state.inventory} />
-            <AbilitiesView classId={c.class} level={c.level} />
-          </>
+          <StatsView character={c} inventory={state.inventory} />
         ) : tab === "zayavka" ? (
           <ZayavkaView character={c} online={state.online} send={send} />
         ) : tab === "questbook" ? (
@@ -158,18 +158,33 @@ export default function PlayPage() {
           <PetsView />
         ) : tab === "exp-table" ? (
           <ExpTableView />
+        ) : tab === "locator" ? (
+          <LocatorView />
+        ) : tab === "map" ? (
+          <MapView send={send} />
         ) : null}
       </div>
 
       {/* Right: stats + online */}
       <div className="area-right col">
         <CharacterSheet character={c} inventory={state.inventory} />
-        <OnlineList online={state.online} selfId={c.id} send={send} onProfile={setProfileId} />
+        <OnlineList
+          online={state.online}
+          selfId={c.id}
+          send={send}
+          onProfile={setProfileId}
+          onWhisper={setWhisperTo}
+        />
       </div>
 
       {/* Bottom: chat */}
       <div className="area-chat">
-        <ChatPanel chat={state.chat} send={send} />
+        <ChatPanel
+          chat={state.chat}
+          send={send}
+          whisperTo={whisperTo}
+          onWhisperDone={() => setWhisperTo(null)}
+        />
       </div>
 
       {profileId && (

@@ -15,9 +15,11 @@ export function ExpTableView() {
         <table className="stat-table">
           <thead>
             <tr>
-              <th className="muted" style={{ width: 40 }}>Ур.</th>
-              <th className="muted">Опыт уровня</th>
-              <th className="muted">Всего</th>
+              <th className="muted" style={{ width: 40 }}>Уровень</th>
+              <th className="muted">Опыт</th>
+              <th className="muted">Увеличение параметров (всего)</th>
+              <th className="muted">Флорины (всего)</th>
+              <th className="muted">Базовый опыт</th>
             </tr>
           </thead>
           <tbody>
@@ -25,7 +27,9 @@ export function ExpTableView() {
               <tr key={r.level}>
                 <td className="val accent">{r.level}</td>
                 <td className="val">{r.exp}</td>
-                <td className="val">{r.total}</td>
+                <td className="val">{r.paramIncrease}</td>
+                <td className="val">{r.florins}</td>
+                <td className="val">{r.baseExp}</td>
               </tr>
             ))}
             {rows.length === 0 && (

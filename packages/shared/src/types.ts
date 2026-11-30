@@ -66,6 +66,9 @@ export interface ItemDef {
   stackable?: boolean;
   lvl?: number;
   price?: number;
+  mass?: number;
+  durability?: number;
+  req?: Partial<BaseStats>;
   bonuses?: StatBonuses;
   armor?: Partial<Record<"head" | "body" | "waist" | "legs", number>>;
   dmg?: { min: number; max: number };
@@ -78,6 +81,7 @@ export interface InventoryItem {
   equipped: boolean;
   qty: number;
   enchant: number;
+  durability?: number;
 }
 
 export interface Character {

@@ -3,17 +3,18 @@ import { useEffect, useState } from "react";
 import { getSettings, saveSettings } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 
-type SubTab = "anketa" | "security" | "options" | "obraz" | "mail" | "panel" | "pmenu" | "user_channels";
+type SubTab = "anketa" | "security" | "interface" | "obraz" | "mail" | "attachments" | "panel" | "pmenu" | "user_channels";
 
 const SUB_TABS: { id: SubTab; label: string }[] = [
   { id: "anketa", label: "Анкета" },
   { id: "security", label: "Безопасность" },
-  { id: "options", label: "Опции" },
+  { id: "interface", label: "Интерфейс" },
   { id: "obraz", label: "Образ" },
   { id: "mail", label: "Почта" },
+  { id: "attachments", label: "Вложения" },
   { id: "panel", label: "Панель" },
   { id: "pmenu", label: "Меню" },
-  { id: "user_channels", label: "Каналы" },
+  { id: "user_channels", label: "Игровые каналы чата" },
 ];
 
 export function SettingsView() {
@@ -22,13 +23,12 @@ export function SettingsView() {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const [name, setName] = useState("");
+  const [realName, setRealName] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [countryCity, setCountryCity] = useState("");
   const [deviz, setDeviz] = useState("");
-  const [birthday, setBirthday] = useState("");
-  const [sex, setSex] = useState("");
-  const [city, setCity] = useState("");
-  const [icq, setIcq] = useState("");
-  const [hideinfo, setHideinfo] = useState(0);
+  const [homepage, setHomepage] = useState("");
+  const [comment, setComment] = useState("");
 
   const [oldPass, setOldPass] = useState("");
   const [newPass, setNewPass] = useState("");
@@ -39,13 +39,12 @@ export function SettingsView() {
   useEffect(() => {
     if (!data) return;
     const a = data.anketa ?? {};
-    setName(a.name ?? data.character?.name ?? "");
+    setRealName(a.name ?? data.character?.name ?? "");
+    setBirthDate(a.birthday ?? data.character?.birthday ?? "");
+    setCountryCity(a.city ?? "");
     setDeviz(a.deviz ?? data.character?.deviz ?? "");
-    setBirthday(a.birthday ?? data.character?.birthday ?? "");
-    setSex(a.sex ?? "");
-    setCity(a.city ?? "");
-    setIcq(a.icq ?? "");
-    setHideinfo(a.hideinfo ?? 0);
+    setHomepage(a.homepage ?? "");
+    setComment(a.comment ?? "");
     setTranslit(!!data.options?.translit);
     setSound(!!data.options?.sound);
     setNochat(!!data.options?.nochat);
@@ -56,7 +55,7 @@ export function SettingsView() {
     setBusy(true);
     setNotice(null);
     try {
-      await saveSettings({ tab: "anketa", name, deviz, birthday, sex, city, icq, hideinfo });
+      await saveSettings({ tab: "anketa", name: realName, birthday: birthDate, city: countryCity, deviz, homepage, comment });
       setNotice("Анкета сохранена.");
       reload();
     } catch (err) {
@@ -86,8 +85,8 @@ export function SettingsView() {
     setBusy(true);
     setNotice(null);
     try {
-      await saveSettings({ tab: "options", translit: translit ? 1 : 0, sound: sound ? 1 : 0, nochat: nochat ? 1 : 0 });
-      setNotice("Опции сохранены.");
+      await saveSettings({ tab: "interface", translit: translit ? 1 : 0, sound: sound ? 1 : 0, nochat: nochat ? 1 : 0 });
+      setNotice("Интерфейс сохранён.");
       reload();
     } catch (err) {
       setNotice(err instanceof Error ? err.message : String(err));
@@ -118,17 +117,45 @@ export function SettingsView() {
 
       {sub === "anketa" && (
         <form onSubmit={saveAnketa} className="col">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Имя" />
-          <input value={deviz} onChange={(e) => setDeviz(e.target.value)} placeholder="Девиз" />
-          <input value={birthday} onChange={(e) => setBirthday(e.target.value)} placeholder="День рождения" />
-          <input value={sex} onChange={(e) => setSex(e.target.value)} placeholder="Пол" />
-          <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Город" />
-          <input value={icq} onChange={(e) => setIcq(e.target.value)} placeholder="ICQ / контакт" />
-          <div className="row" style={{ alignItems: "center" }}>
-            <button type="button" className={hideinfo ? "active" : ""} onClick={() => setHideinfo((v) => (v ? 0 : 1))}>
-              {hideinfo ? "Скрыто" : "Показано"}
-            </button>
-            <span className="muted" style={{ fontSize: 11 }}>скрыть анкету</span>
+          <table className="stat-table">
+            <tbody>
+              <tr>
+                <td className="label">Ваше настоящее имя:</td>
+                <td><input value={realName} onChange={(e) => setRealName(e.target.value)} placeholder="Настоящее имя" /></td>
+              </tr>
+              <tr>
+                <td className="label">Дата рождения:</td>
+                <td><input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} /></td>
+              </tr>
+              <tr>
+                <td className="label">Страна (город):</td>
+                <td><input value={countryCity} onChange={(e) => setCountryCity(e.target.value)} placeholder="Страна (город)" /></td>
+              </tr>
+              <tr>
+                <td className="label">Девиз:</td>
+                <td><input value={deviz} onChange={(e) => setDeviz(e.target.value)} placeholder="Девиз" /></td>
+              </tr>
+              <tr>
+                <td className="label">Домашняя страница:</td>
+                <td><input type="url" value={homepage} onChange={(e) => setHomepage(e.target.value)} placeholder="https://" /></td>
+              </tr>
+              <tr>
+                <td className="label" style={{ verticalAlign: "top" }}>Комментарий:</td>
+                <td>
+                  <textarea
+                    rows={4}
+                    maxLength={1024}
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder="Комментарий"
+                    style={{ resize: "vertical", width: "100%" }}
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div className="muted" style={{ fontSize: 11 }}>
+            Длина комментария не должна превышать 1024 символа. В комментариях разрешается использовать не более 3-х смайлов.
           </div>
           <button type="submit" disabled={busy} style={{ alignSelf: "flex-start" }}>Сохранить</button>
         </form>
@@ -142,7 +169,7 @@ export function SettingsView() {
         </form>
       )}
 
-      {sub === "options" && (
+      {sub === "interface" && (
         <table className="stat-table">
           <tbody>
             <tr>
@@ -160,8 +187,8 @@ export function SettingsView() {
           </tbody>
         </table>
       )}
-      {sub === "options" && (
-        <button disabled={busy} onClick={saveOptions} style={{ marginTop: 6 }}>Сохранить опции</button>
+      {sub === "interface" && (
+        <button disabled={busy} onClick={saveOptions} style={{ marginTop: 6 }}>Сохранить интерфейс</button>
       )}
 
       {sub === "obraz" && (
@@ -176,6 +203,13 @@ export function SettingsView() {
         <div className="col">
           <div className="muted">Настройки почты: уведомления, фильтры.</div>
           <button disabled={busy} onClick={() => { setNotice("Настройки почты сохранены."); }} style={{ alignSelf: "flex-start" }}>Сохранить</button>
+        </div>
+      )}
+
+      {sub === "attachments" && (
+        <div className="col">
+          <div className="muted">Настройки вложений: допустимые типы и размеры файлов.</div>
+          <button disabled={busy} onClick={() => { setNotice("Вложения сохранены."); }} style={{ alignSelf: "flex-start" }}>Сохранить</button>
         </div>
       )}
 
@@ -195,7 +229,7 @@ export function SettingsView() {
 
       {sub === "user_channels" && (
         <div className="col">
-          <div className="muted">Каналы чата: Локация, Торговля, Помощь, Клан.</div>
+          <div className="muted">Игровые каналы чата: Главный, Клан, Городской.</div>
           <button disabled={busy} onClick={() => { setNotice("Каналы сохранены."); }} style={{ alignSelf: "flex-start" }}>Сохранить</button>
         </div>
       )}

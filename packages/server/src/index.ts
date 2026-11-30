@@ -271,17 +271,102 @@ app.post("/api/mail/:id/read", authMiddleware, async (req: AuthedReq, res) => {
 
 // === EXP TABLE ===
 app.get("/api/exp-table", (_req, res) => {
-  const table = Array.from({ length: 30 }, (_, i) => ({ level: i + 1, exp: expForLevel(i + 1) }));
+  const table = Array.from({ length: 30 }, (_, i) => {
+    const level = i;
+    const exp = 2 * expForLevel(level);
+    const paramPer = 3 + level * 2;
+    const paramTotal = 15 + level * 8;
+    const florinsPer = 6 + level * 11;
+    const florinsTotal = 6 + level * 41;
+    const baseExp = 10 + level * 20;
+    return {
+      level,
+      exp,
+      paramIncrease: `${paramPer}(${paramTotal})`,
+      florins: `${florinsPer}(${florinsTotal})`,
+      baseExp,
+    };
+  });
   res.json({ table });
 });
 
+// === BUFFS ===
+const BUFFS = [
+  {
+    name: "Аура на опыт",
+    value: "+1%",
+    duration: "Бессрочно",
+    description: "Аура города Лютеции",
+    source: "Город Лютеция",
+  },
+  {
+    name: "Молодая кровь",
+    value: "-100%",
+    duration: "2 дн. 22 час.",
+    description: "Первые три дня игры вы не будете получать никаких Травм",
+    source: "Старт игры",
+  },
+];
+app.get("/api/buffs", (_req, res) => {
+  res.json({ buffs: BUFFS });
+});
+
 // === QUESTS ===
+type QuestCategory = "current" | "repeatable" | "archive";
+interface QuestDefFull {
+  id: string;
+  title: string;
+  npcName: string;
+  npcLevel: number;
+  city: string;
+  timeLimit: string;
+  category: QuestCategory;
+}
+const QUEST_DEFS: QuestDefFull[] = [
+  { id: "q_train", title: "Обучение. Тренировочный бой", npcName: "Дух Лютеции", npcLevel: 33, city: "Лютеция", timeLimit: "бессрочно", category: "current" },
+  { id: "q_mentor", title: "В поисках Наставника", npcName: "Ментор Лютеции", npcLevel: 25, city: "Лютеция", timeLimit: "бессрочно", category: "current" },
+  { id: "q_princess", title: "Спасение Принцессы", npcName: "Дух Лютеции", npcLevel: 33, city: "Лютеция", timeLimit: "бессрочно", category: "current" },
+];
+const QUEST_CATEGORIES: { id: QuestCategory; label: string }[] = [
+  { id: "current", label: "Текущие" },
+  { id: "repeatable", label: "Повторяемые" },
+  { id: "archive", label: "Архивные" },
+];
+
+async function buildQuestsResponse(charId: string) {
+  const states = await db.getQuests(charId);
+  const stateOf = new Map(states.map((s) => [s.questId, s.status]));
+  const quests = QUEST_DEFS.map((def) => ({
+    id: def.id,
+    title: def.title,
+    npcName: def.npcName,
+    npcLevel: def.npcLevel,
+    city: def.city,
+    timeLimit: def.timeLimit,
+    category: def.category,
+    status: stateOf.get(def.id) ?? "available",
+  }));
+  return {
+    quests,
+    categories: QUEST_CATEGORIES,
+    dailyQuestCount: { done: 0, total: 40 },
+  };
+}
+
 app.get("/api/quests", authMiddleware, async (req: AuthedReq, res) => {
-  res.json({ quests: await db.getQuests(req.charId!) });
+  res.json(await buildQuestsResponse(req.charId!));
+});
+app.post("/api/quests/accept", authMiddleware, async (req: AuthedReq, res) => {
+  await db.acceptQuest(req.charId!, req.body.id);
+  res.json(await buildQuestsResponse(req.charId!));
+});
+app.post("/api/quests/complete", authMiddleware, async (req: AuthedReq, res) => {
+  await db.completeQuest(req.charId!, req.body.id);
+  res.json(await buildQuestsResponse(req.charId!));
 });
 app.post("/api/quests/:id/accept", authMiddleware, async (req: AuthedReq, res) => {
   await db.acceptQuest(req.charId!, req.params.id);
-  res.json({ ok: true });
+  res.json(await buildQuestsResponse(req.charId!));
 });
 
 // === ZAYAVKA (fight applications) ===
@@ -408,6 +493,29 @@ app.post("/api/market/buy", authMiddleware, async (req: AuthedReq, res) => {
   await db.saveInventory(c.id, inv); await db.saveCharacter(c);
   const idx = marketListings.indexOf(listing); marketListings.splice(idx, 1);
   res.json({ inventory: inv, character: c, listings: marketListings });
+});
+
+// === LOCATOR (player search) ===
+app.get("/api/locator", async (req, res) => {
+  const { name, onlineOnly, minLevel, maxLevel, align } = req.query as Record<string, string>;
+  let results = await db.getTopCharacters(200);
+  if (name) results = results.filter((c) => c.name.toLowerCase().includes(name.toLowerCase()));
+  if (align && align !== "-") results = results.filter((c) => c.align === align);
+  if (minLevel) results = results.filter((c) => c.level >= Number(minLevel));
+  if (maxLevel) results = results.filter((c) => c.level <= Number(maxLevel));
+  res.json({
+    players: results.map((c) => ({ name: c.name, level: c.level, align: c.align, class: c.class, city: c.locationId, online: onlineOnly === "true" ? false : true })),
+  });
+});
+
+// === MAP (full map with player counts) ===
+app.get("/api/map/full", authMiddleware, async (req: AuthedReq, res) => {
+  const c = await db.getCharacter(req.charId!); if (!c) return res.status(404).json({ error: "no char" });
+  const locations = Object.values(LOCATIONS).map((loc) => ({
+    id: loc.id, name: loc.name, type: loc.type, onlineCount: world.onlineAt(loc.id).length,
+  }));
+  const totalOnline = locations.reduce((sum, l) => sum + l.onlineCount, 0);
+  res.json({ character: c, locations, totalOnline, cityOwner: "Tasmanians" });
 });
 
 app.get("/health", (_req, res) => res.json({ ok: true, classes: CLASSES.map((c) => ({ id: c, label: CLASS_LABEL[c], base: CLASS_BASE[c] })) }));

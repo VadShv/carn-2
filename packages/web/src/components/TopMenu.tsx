@@ -15,6 +15,8 @@ export type TabId =
   | "bank"
   | "stats"
   | "exp-table"
+  | "locator"
+  | "map"
   | "settings";
 
 const TABS: { id: TabId; label: string }[] = [
@@ -32,6 +34,8 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "bank", label: "Банк" },
   { id: "stats", label: "Навыки" },
   { id: "exp-table", label: "Опыт" },
+  { id: "locator", label: "Локатор" },
+  { id: "map", label: "Карта" },
   { id: "settings", label: "Настройки" },
 ];
 

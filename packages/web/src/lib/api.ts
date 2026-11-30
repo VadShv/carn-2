@@ -126,12 +126,11 @@ export async function bankTransfer(to: string, amount: number): Promise<BankOpRe
 // === Settings ===
 export interface Anketa {
   name: string;
-  deviz: string;
   birthday: string;
-  sex: string;
   city: string;
-  icq: string;
-  hideinfo: number;
+  deviz: string;
+  homepage: string;
+  comment: string;
 }
 export interface SettingsResponse {
   character?: { name: string; deviz?: string; birthday?: string };
@@ -144,19 +143,30 @@ export async function getSettings(): Promise<SettingsResponse> {
   return get("/settings");
 }
 export async function saveSettings(body: Record<string, unknown>): Promise<SaveSettingsResponse> {
-  return post("/settings/save", body);
+  return post("/settings", body);
 }
 
 // === Quests ===
+export type QuestCategory = "current" | "repeatable" | "archive";
 export interface Quest {
   id: string;
   title: string;
+  npcName: string;
+  npcLevel: number;
+  city: string;
+  timeLimit: string;
+  category: QuestCategory;
+  status: "available" | "active" | "done";
   desc?: string;
-  status?: "available" | "active" | "done";
   reward?: string;
   progress?: string;
 }
-export interface QuestResponse { quests: Quest[]; }
+export interface QuestCategoryInfo { id: QuestCategory; label: string; }
+export interface QuestResponse {
+  quests: Quest[];
+  categories: QuestCategoryInfo[];
+  dailyQuestCount: { done: number; total: number };
+}
 export async function getQuests(): Promise<QuestResponse> {
   return get("/quests");
 }
@@ -209,10 +219,29 @@ export async function readMail(id: string): Promise<MailResponse> {
 }
 
 // === Exp table ===
-export interface ExpRow { level: number; exp: number; total: number; }
+export interface ExpRow {
+  level: number;
+  exp: number;
+  paramIncrease: string;
+  florins: string;
+  baseExp: number;
+}
 export interface ExpTableResponse { table: ExpRow[]; }
 export async function getExpTable(): Promise<ExpTableResponse> {
   return get("/exp-table");
+}
+
+// === Buffs ===
+export interface BuffView {
+  name: string;
+  value: string;
+  duration: string;
+  description: string;
+  source: string;
+}
+export interface BuffsResponse { buffs: BuffView[]; }
+export async function getBuffs(): Promise<BuffsResponse> {
+  return get("/buffs");
 }
 
 // === Zayavka (fight applications) ===
@@ -314,4 +343,22 @@ export async function sellOnMarket(uid: string, price: number): Promise<unknown>
 }
 export async function buyOnMarket(id: string): Promise<unknown> {
   return post("/market/buy", { id });
+}
+
+// === Locator ===
+export interface LocatorPlayer { name: string; level: number; align: string; class: string; city: string; online: boolean; }
+export async function getLocator(params: { name?: string; onlineOnly?: boolean; minLevel?: number; maxLevel?: number; align?: string }): Promise<{ players: LocatorPlayer[] }> {
+  const q = new URLSearchParams();
+  if (params.name) q.set("name", params.name);
+  if (params.onlineOnly) q.set("onlineOnly", "true");
+  if (params.minLevel !== undefined) q.set("minLevel", String(params.minLevel));
+  if (params.maxLevel !== undefined) q.set("maxLevel", String(params.maxLevel));
+  if (params.align) q.set("align", params.align);
+  return get(`/locator?${q.toString()}`);
+}
+
+// === Map ===
+export interface MapLocation { id: string; name: string; type: string; onlineCount: number; }
+export async function getFullMap(): Promise<{ character: unknown; locations: MapLocation[]; totalOnline: number; cityOwner: string }> {
+  return get("/map/full");
 }

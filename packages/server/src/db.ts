@@ -81,4 +81,11 @@ export async function acceptQuest(charId: string, questId: string): Promise<void
   const arr = quests.get(charId) ?? []; if (!arr.some((q) => q.questId === questId)) arr.push({ questId, status: "active" });
   quests.set(charId, arr);
 }
+export async function completeQuest(charId: string, questId: string): Promise<void> {
+  const arr = quests.get(charId) ?? [];
+  const q = arr.find((x) => x.questId === questId);
+  if (q) q.status = "done";
+  else arr.push({ questId, status: "done" });
+  quests.set(charId, arr);
+}
 

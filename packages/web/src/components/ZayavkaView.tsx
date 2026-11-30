@@ -23,6 +23,7 @@ export function ZayavkaView({
   const { data, loading, error, reload } = useApi(() => getZayavka());
   const apps: ZayavkaApp[] = data?.applications ?? [];
   const [type, setType] = useState("duel");
+  const [timeout, setTimeout] = useState("1");
   const [comment, setComment] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,18 +60,26 @@ export function ZayavkaView({
 
   return (
     <div className="panel">
-      <h3>Поединки</h3>
+      <h3>Заявки на бой</h3>
       <div className="muted" style={{ marginBottom: 8 }}>
-        Вызовите игрока на дуэль или начните тренировочный бой.
+        {character.name} [{character.level}]
       </div>
-      <button onClick={() => send({ t: "botFight" })}>Тренировочный бой с ботом</button>
+      <button onClick={() => send({ t: "botFight" })}>Бой с тренером</button>
 
-      <h3 style={{ marginTop: 10 }}>Создать заявку</h3>
+      <h3 style={{ marginTop: 10 }}>Подать заявку на бой</h3>
       <form onSubmit={create} className="col">
         <div className="row">
           {["duel", "group", "chaos"].map((t) => (
             <button key={t} type="button" className={type === t ? "active" : ""} onClick={() => setType(t)}>
               {TYPE_LABEL[t] ?? t}
+            </button>
+          ))}
+        </div>
+        <div className="row" style={{ alignItems: "center" }}>
+          <span className="muted">Таймаут:</span>
+          {["1", "3", "5"].map((t) => (
+            <button key={t} type="button" className={timeout === t ? "active" : ""} onClick={() => setTimeout(t)}>
+              {t} мин
             </button>
           ))}
         </div>

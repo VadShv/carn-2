@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { ClientMessage } from "@carnage/shared";
 
-const CHANNELS = ["loc", "trade", "help", "clan"] as const;
+const CHANNELS = ["main", "clan", "city"] as const;
 const CHANNEL_LABEL: Record<string, string> = {
-  loc: "Локация",
-  trade: "Торговля",
-  help: "Помощь",
+  main: "Главный",
   clan: "Клан",
+  city: "Городской",
 };
+
+const WELCOME_MSG = "Добро пожаловать в город Лютеция игры «Carnage»!";
 
 interface ChatMsg {
   author: string;
@@ -20,17 +21,30 @@ interface ChatMsg {
 export function ChatPanel({
   chat,
   send,
+  whisperTo,
+  onWhisperDone,
 }: {
   chat: ChatMsg[];
   send: (m: ClientMessage) => void;
+  whisperTo?: string | null;
+  onWhisperDone?: () => void;
 }) {
   const [text, setText] = useState("");
   const [channel, setChannel] = useState<string>("loc");
   const logRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [chat]);
+
+  useEffect(() => {
+    if (whisperTo) {
+      setText(`to [${whisperTo}]: `);
+      onWhisperDone?.();
+      inputRef.current?.focus();
+    }
+  }, [whisperTo, onWhisperDone]);
 
   function fmtTime(at: number): string {
     const d = new Date(at);
@@ -59,13 +73,15 @@ export function ChatPanel({
         </div>
       </div>
       <div className="log" ref={logRef} style={{ flex: 1, maxHeight: "none" }}>
+        <div className="chat-msg sys">
+          <span className="author">Система:</span> {WELCOME_MSG}
+        </div>
         {chat.map((m, i) => (
           <div key={i} className="chat-msg">
             <span className="time">{fmtTime(m.at)}</span>
             <span className="author">{m.author}:</span> {m.text}
           </div>
         ))}
-        {chat.length === 0 && <div className="muted">тишина...</div>}
       </div>
       <form
         onSubmit={(e) => {
@@ -79,6 +95,7 @@ export function ChatPanel({
         style={{ marginTop: 4 }}
       >
         <input
+          ref={inputRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={300}

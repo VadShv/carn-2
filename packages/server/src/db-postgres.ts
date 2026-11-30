@@ -180,3 +180,11 @@ export async function acceptQuest(charId: string, questId: string): Promise<void
     [charId, questId],
   );
 }
+
+export async function completeQuest(charId: string, questId: string): Promise<void> {
+  await getPool().query(
+    `INSERT INTO quests (char_id, quest_id, status) VALUES ($1, $2, 'done')
+     ON CONFLICT (char_id, quest_id) DO UPDATE SET status = 'done'`,
+    [charId, questId],
+  );
+}

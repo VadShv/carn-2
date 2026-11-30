@@ -133,6 +133,6 @@ export function startingCharacter(
     hpNow: d.hpAll,
     mpNow: d.mpAll,
     gold: 100,
-    locationId: "cp",
+    locationId: "training_hall",
   };
 }

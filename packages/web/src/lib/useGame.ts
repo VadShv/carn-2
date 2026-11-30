@@ -32,7 +32,7 @@ export interface GameState {
 }
 
 const initial: GameState = {
-  connected: false, error: null, character: null, inventory: [], location: "cp",
+  connected: false, error: null, character: null, inventory: [], location: "training_hall",
   online: [], chat: [], cooldowns: [], battle: null, battleLog: [], pendingChallenge: null, notice: null,
 };
 

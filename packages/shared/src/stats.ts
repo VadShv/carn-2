@@ -15,8 +15,16 @@ export const CLASS_LABEL: Record<ClassId, string> = {
   healer: "Жрец",
 };
 
+const EXP_TABLE: number[] = [
+  0, 200, 600, 1350, 2350, 3600, 5200, 7100, 9300, 11800,
+  14600, 17700, 21100, 24800, 28800, 33100, 37700, 42600, 47800, 53300,
+  59100, 65200, 71600, 78300, 85300, 92600, 100200, 108100, 116300, 124800,
+];
+
 export function expForLevel(level: number): number {
-  return Math.floor(100 * Math.pow(level, 1.5));
+  if (level <= 0) return 0;
+  if (level < EXP_TABLE.length) return EXP_TABLE[level];
+  return EXP_TABLE[EXP_TABLE.length - 1] + (level - EXP_TABLE.length + 1) * 9000;
 }
 
 export function levelFromExp(exp: number): { level: number; expInto: number; expNeeded: number } {
